@@ -6,7 +6,7 @@ de-duplicated list every session.
 
 ## Active Sheet
 ```
-ACTIVE: neetcode-150
+ACTIVE: hellointerview
 ```
 Change the value after `ACTIVE:` to switch which sheet the picker draws from by default.
 `/pattern X` and `/start` always pull the next `Todo` problem from the ACTIVE sheet unless

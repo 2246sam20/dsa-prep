@@ -72,6 +72,7 @@ New problem first. Reviews after. Never mix.
 ║ /pattern X     ║ Jump to a specific pattern (e.g. /pattern dp)                ║
 ║ /retry X       ║ Re-attempt a previously solved problem                       ║
 ║ /status        ║ Stage distribution + what's overdue                          ║
+║ /sheet [id]    ║ Show or switch the active problem-bank sheet                 ║
 ╚════════════════╩══════════════════════════════════════════════════════════════╝
 
 ---

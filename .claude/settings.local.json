@@ -29,7 +29,8 @@
       "WebFetch(domain:www.hellointerview.com)",
       "Bash(grep -v '\\\\[ \\\\]$')",
       "Bash(echo \"exit: $?\")",
-      "Bash(mkdir -p \"/Users/sam/.claude/projects/-Users-sam-Documents-Claude-dsa-prep/memory\" && echo ok)"
+      "Bash(mkdir -p \"/Users/sam/.claude/projects/-Users-sam-Documents-Claude-dsa-prep/memory\" && echo ok)",
+      "Bash(git tag *)"
     ]
   }
 }
