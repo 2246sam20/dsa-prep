@@ -3,9 +3,15 @@ Read @notes/REVIEW.md.
 Run these checks in order and show the first one that applies:
 
 ## Problem Source (applies to Checks 2, 3, and the no-checks branch)
-When you need to SUGGEST a new/unseen problem, do NOT invent one from memory.
-Pick it from the active curated sheet:
-1. Read @notes/sheets/sheets-index.md → find the `ACTIVE:` sheet ID and open that sheet file.
+When you need to SUGGEST a new/unseen problem, first read @notes/sheets/sheets-index.md
+and check the `ACTIVE:` value.
+
+**If `ACTIVE: memory`** — use the pre-sheet picker: recall a well-known unseen problem for
+the target pattern from your own knowledge, deduping against REVIEW.md + solved note files.
+Announce it with its LeetCode link. (No sheet is read or written.)
+
+**Otherwise (a sheet ID)** — pick from that curated sheet:
+1. Open the ACTIVE sheet file.
 2. Find the pattern group whose `Tag:` matches the target tag.
 3. Offer the **first `[ ]` (Todo) row** in that group — easiest-first, top-to-bottom.
 4. Skip any row already `[x]` or already present in REVIEW.md.

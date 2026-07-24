@@ -20,6 +20,7 @@ New/unseen problems come from curated sheets in @notes/sheets/, NOT from memory.
 - `/start` and `/pattern` pick the next `[ ]` (Todo) problem from the active sheet, easiest-first, matching the target pattern tag.
 - On solve, the post-solve checklist flips that sheet row `[ ]` → `[x]` so it's never re-served.
 - Current sheets: `neetcode-150`, `hellointerview`. Switch with `/sheet <id>` (or `/sheet` to list).
+- Set `/sheet memory` (ACTIVE: memory) to turn the bank OFF — picker then recalls unseen problems from knowledge (pre-sheet behavior), deduped via REVIEW.md.
 
 ## Pattern Card Template
 - When saving a solved problem, always use @templates/dsa-pattern-card.md.

@@ -12,11 +12,17 @@ Change the value after `ACTIVE:` to switch which sheet the picker draws from by 
 `/pattern X` and `/start` always pull the next `Todo` problem from the ACTIVE sheet unless
 you name a sheet explicitly (e.g. `/pattern dp from hellointerview`).
 
+**Special value `memory`** — set `ACTIVE: memory` to turn the curated bank OFF and use the
+pre-sheet picker: the coach recalls an unseen problem from its own knowledge for the target
+pattern, deduping only against REVIEW.md + solved note files (the original behavior before
+sheets existed). No sheet is read or written in this mode.
+
 ## Available Sheets
 | Sheet ID | File | Problems | Best for |
 |---|---|---|---|
 | `neetcode-150` | [neetcode-150.md](neetcode-150.md) | 150 | Core MAANG coverage, balanced across 18 patterns |
 | `hellointerview` | [hellointerview.md](hellointerview.md) | 77 | HelloInterview's interview-focused set |
+| `memory` | — (no file) | ∞ | Free recall from the coach's knowledge; pre-sheet behavior |
 
 ## How the Picker Uses a Sheet
 1. A sheet is a set of pattern groups. Each group heading carries a `Tag:` that maps to
