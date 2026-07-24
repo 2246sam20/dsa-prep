@@ -23,7 +23,13 @@
       "Bash(git push *)",
       "Bash(gh pr *)",
       "Skill(caveman)",
-      "Skill(write-a-skill)"
+      "Skill(write-a-skill)",
+      "Bash(awk -F'|' 'NR>10 && NF>5 {d=$5; gsub\\(/^ +| +$/,\"\",d\\); if \\(d ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/ && d <= \"2026-07-24\"\\) print d, $2, $3, $4}' REVIEW.md)",
+      "Bash(awk -F'|' 'NR>10 && NF>5 {d=$6; gsub\\(/^ +| +$/,\"\",d\\); if \\(d ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/ && d <= \"2026-07-24\"\\) print d}' notes/REVIEW.md)",
+      "WebFetch(domain:www.hellointerview.com)",
+      "Bash(grep -v '\\\\[ \\\\]$')",
+      "Bash(echo \"exit: $?\")",
+      "Bash(mkdir -p \"/Users/sam/.claude/projects/-Users-sam-Documents-Claude-dsa-prep/memory\" && echo ok)"
     ]
   }
 }

@@ -27,6 +27,12 @@ Look up the card's Pattern Tag in @notes/cheatsheets/cheatsheet-index.md, open t
 Append a row to @notes/REVIEW.md:
 | [file] | [Problem] | [Tag] | [Stage] | [Review Date] | — | 0 | No |
 
+### 5b. Mark the sheet (problem bank sync)
+If the solved problem exists in any sheet under @notes/sheets/, flip its `Done` cell from
+`[ ]` to `[x]` in that sheet (match by problem name; check the active sheet first, then others).
+This keeps the picker from ever re-serving it. If the problem isn't in any sheet (e.g. an
+ad-hoc problem from a link I pasted), skip this step — no row to flip.
+
 ### 6. Pattern Lock announcement
 - Stage 1 or 2: "🏃 Sprint active — /review-dsa will run Sprint Mode for the next 2 reviews."
 - Stage 3 (5/5 clean solve): "Pattern locked — sprint skipped. Next review in 7 days."

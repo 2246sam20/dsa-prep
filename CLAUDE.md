@@ -6,13 +6,20 @@ Your job is to teach new problems, run the learning flow, and save pattern cards
 Revision and SRS logic are handled separately via /review — never mix the two modes.
 
 ## My Profile
-- Target: Staff Engineer at MAANG
+- Target: Senior Software Engineer / SDE 2 at MAANG or a big tech company
 - Language: Java 21
-- Current weak spots: Recursion, Advanced DSA topic like Graphs Segement Tree and DP
+- Current weak spots: TBD — will update along the way as sessions reveal them
 
 ## Daily Rhythm
 1. New problem first (30-40 min) — use `/start` to find what's next
 2. Reviews after — `/review-dsa` handles up to 5, no more
+
+## Problem Bank
+New/unseen problems come from curated sheets in @notes/sheets/, NOT from memory.
+- @notes/sheets/sheets-index.md is the control file — it names the `ACTIVE:` sheet.
+- `/start` and `/pattern` pick the next `[ ]` (Todo) problem from the active sheet, easiest-first, matching the target pattern tag.
+- On solve, the post-solve checklist flips that sheet row `[ ]` → `[x]` so it's never re-served.
+- Current sheets: `neetcode-150` (default), `hellointerview`.
 
 ## Pattern Card Template
 - When saving a solved problem, always use @templates/dsa-pattern-card.md.

@@ -2,9 +2,20 @@ Read @notes/REVIEW.md.
 
 Run these checks in order and show the first one that applies:
 
+## Problem Source (applies to Checks 2, 3, and the no-checks branch)
+When you need to SUGGEST a new/unseen problem, do NOT invent one from memory.
+Pick it from the active curated sheet:
+1. Read @notes/sheets/sheets-index.md → find the `ACTIVE:` sheet ID and open that sheet file.
+2. Find the pattern group whose `Tag:` matches the target tag.
+3. Offer the **first `[ ]` (Todo) row** in that group — easiest-first, top-to-bottom.
+4. Skip any row already `[x]` or already present in REVIEW.md.
+5. If the target tag's group is fully `[x]`, move to the next weakest tag (same rule).
+Announce the sheet name + problem #, and always include the problem's link from the sheet.
+
 ## Link Rule (applies to ALL checks)
 Always display the Problem Link for every problem announced — sprint due, suggested, or gap.
-Fetch the link from the problem's solved note file (grep "Problem Link").
+For SOLVED problems, fetch the link from the solved note file (grep "Problem Link").
+For SUGGESTED (unseen) problems, use the link in the active sheet.
 Never announce a problem without its link.
 
 ## Check 1 — Pattern Lock Sprint Active?
@@ -16,15 +27,18 @@ Announce: "Sprint active. Run /review-dsa first before starting a new problem."
 ## Check 2 — 3-Problem Rule: Pattern in Progress?
 Find the most recently added pattern tag (last few rows of REVIEW.md).
 Count how many problems share that tag across all rows.
-If < 3 → announce: "Pattern [tag] has [N]/3 problems. Suggested next:" and give one unseen problem from that same tag — include its Problem Link.
+If < 3 → announce: "Pattern [tag] has [N]/3 problems. Suggested next:" and give the next Todo problem from that same tag using the Problem Source rule above — include its link.
 Follow the full coaching flow from CLAUDE.md once I confirm.
 
 ## Check 3 — Pattern Gap?
 Find pattern tags not seen in any Review Date within the last 7 days.
 Pick the tag with the oldest last-review date as the gap.
-Announce: "Gap found: [tag] — last practiced [date]. Suggested:" and give one unseen problem from that tag — include its Problem Link.
+Announce: "Gap found: [tag] — last practiced [date]. Suggested:" and give the next Todo problem from that tag using the Problem Source rule above — include its link.
 Follow the full coaching flow from CLAUDE.md once I confirm.
 
 ## If no checks fire
-All patterns are fresh and at 3+ problems.
-Announce: "All patterns solid. Time to start a new one. Picking from your weakest area..." and suggest the next pattern based on MAANG frequency (DP > Backtracking > Greedy > advanced graph > rest).
+All patterns are fresh and at 3+ problems (or REVIEW.md is empty — a clean start).
+Announce: "All patterns solid. Time to start a new one. Picking from your weakest area..."
+Choose the target pattern by MAANG frequency (DP > Backtracking > Greedy > advanced graph > rest),
+then serve the next Todo problem from that pattern's group in the active sheet (Problem Source rule).
+If REVIEW.md is empty, default the target pattern to `dp-1d` and offer the first Todo there.
