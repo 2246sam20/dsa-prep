@@ -73,6 +73,8 @@ New problem first. Reviews after. Never mix.
 ║ /retry X       ║ Re-attempt a previously solved problem                       ║
 ║ /status        ║ Stage distribution + what's overdue                          ║
 ║ /sheet [id]    ║ Show or switch the active problem-bank sheet                 ║
+║ /lang [lang]   ║ Show or switch the coach's coding language                   ║
+║ /commands      ║ List all commands with one-line descriptions                 ║
 ╚════════════════╩══════════════════════════════════════════════════════════════╝
 
 ---

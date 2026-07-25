@@ -7,7 +7,7 @@ Revision and SRS logic are handled separately via /review — never mix the two 
 
 ## My Profile
 - Target: Senior Software Engineer / SDE 2 at MAANG or a big tech company
-- Language: Java 21
+- Active Language: C++ (modern C++17/20) — switch with `/lang <language>`
 - Current weak spots: TBD — will update along the way as sessions reveal them
 
 ## Daily Rhythm
@@ -68,7 +68,7 @@ If I've been quiet for more than 5 minutes or more than 5+ exchanges or seem stu
 
 ### Step 5 — Code Request
 When I say "code" or "give me the solution":
-- Write clean Java 21 code with type hints and good comments
+- Write clean code in the **Active Language** (see My Profile) with good comments; use the idioms of that language
 - Dry run the code with one good test case which covers all edge cases
 - Remind me what are the TRICKY parts of the code that I should pay special attention to
 - After the code, always include:
