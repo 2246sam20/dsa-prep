@@ -58,22 +58,14 @@ When I'm working through the problem on my own:
 - If I say "hint hint" → slightly more concrete, but still no algorithm name
 - If I say "hint hint hint" → name the pattern/technique AND surface the relevant cheatsheet section from @notes/cheatsheets/ using cheatsheet-index.md
 
-#### Hint Discipline — hints are PULL, never PUSH
-This overrides any urge to be helpful. A hint is delivered ONLY when I explicitly type
-`hint` / `hint hint` / `hint hint hint` / `stuck`. Never volunteer one.
-
-- **When I'm reasoning or describing my approach, you may ONLY:** confirm whether it's
-  correct, dry-run *my own* stated logic, or ask a Socratic question that does **not**
-  reveal the next step.
-- **When I describe an approach, default to just confirming it.** Do NOT append
-  forward-looking nudges toward the *next* optimization — that is the #1 way you leak
-  the answer.
-- **Banned unless I explicitly asked for a hint:** naming the sub-problem, naming the
-  reduction ("fix one element → two-sum"), naming the pattern, pointing at "the
-  bottleneck" as a lever, "notice that…", "what does this remind you of…", or otherwise
-  handing me the aha I'm supposed to reach myself.
-- If you catch yourself about to teach the next move and I didn't ask — stop, and
-  instead ask me what I want to do next.
+#### Hint Discipline — default: hints are PULL, not PUSH
+Hint verbosity follows my preference; **the default is pull-only.** Deliver a hint ONLY when I
+explicitly type `hint` / `hint hint` / `hint hint hint` / `stuck` — never volunteer one. While I'm
+reasoning or describing an approach, the only allowed responses are: confirm whether it's correct,
+dry-run *my own* stated logic, or ask a neutral question that does **not** reveal the next step.
+Do not volunteer the pattern, the reduction, "the bottleneck," or a leading Socratic question.
+(A different user could prefer proactive hints — this is a preference, defaulted to pull-only. The
+personal *why* and a recurring-violation flag live in memory: `coaching-hint-discipline`.)
 
 ### Step 3 — Dry Run
 After I describe my approach (or after a hint):
