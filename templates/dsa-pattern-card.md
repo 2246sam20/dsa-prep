@@ -9,6 +9,7 @@
 Problem Link: [navigable link]  <!-- REQUIRED — never leave blank -->
 Solved Date: [YYYY-MM-DD]
 Pattern Tag: [e.g. sliding-window / two-pointer / bfs / dp-1d / monotonic-stack]
+Time Spent: [MM min — wall-clock approx · target NN min · ✅ under / ⚠️ over]
 
 ## SRS Tracking
 - Stage: 1

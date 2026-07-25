@@ -2,10 +2,21 @@
 
 Run this after the user solves a problem correctly (their own solution or after seeing yours).
 
+### 0. Stop the timer
+- Run `date '+%Y-%m-%d %H:%M:%S'` for the end time.
+- Read the start time from `notes/.session-timer`; compute elapsed **minutes** (round).
+- Target by difficulty: Easy ≤15 · Medium ≤30 · Hard ≤45. Mark ✅ under / ⚠️ over.
+- Ask once: "⏱ Wall-clock: MM min. Use this, or give your actual focus time?" — if I give a number, use mine.
+- Append a row to @notes/TIME-LOG.md:
+  `| [date] | [Problem] | [Diff] | [target] | [actual] min | [✅/⚠️] |`
+- Then delete/clear `notes/.session-timer`.
+- If no marker exists (timer never started), skip timing and note "no timer" — don't block the solve.
+
 ### 1. Fill the card
 - Fill out @templates/dsa-pattern-card.md with all sections complete
 - **Problem Link is REQUIRED** — always include the actual URL, never leave blank
 - Use YYYY-MM-DD format for ALL dates (Solved Date, Review Date)
+- Fill the `Time Spent:` line from the Step 0 result.
 
 ### 2. Set SRS fields
 Based on MAANG rating:

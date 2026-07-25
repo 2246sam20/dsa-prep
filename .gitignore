@@ -4,3 +4,6 @@
 
 # DSA Plan (local planning file)
 notes/DSA-PLAN.md
+
+# Problem timer marker (per-session scratch)
+notes/.session-timer

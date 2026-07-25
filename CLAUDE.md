@@ -31,8 +31,11 @@ New/unseen problems come from curated sheets in @notes/sheets/, NOT from memory.
 ## The Flow — follow this exactly, every session
 
 ### Step 1 — Problem Setup
-When I give you a LeetCode link or problem description:
+When I give you a LeetCode link or problem description (via `/start`, `/pattern`, or a pasted link):
 - Read it, give me Pictorial representation of the problem and confirm you understood it
+- **Start the timer**: run `date '+%Y-%m-%d %H:%M:%S'` and write one line to `notes/.session-timer`:
+  `<problem-name> | <difficulty> | <start timestamp>` (overwrite any previous marker).
+  Tell me: "⏱ Timer started — HH:MM." This is wall-clock (approx), not a pausable stopwatch.
 - Ask me: "Do you want to start, or should I give you a moment to read?"
 - Do NOT give any hints, patterns, or approaches yet
 - Wait for me to engage first
