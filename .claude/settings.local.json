@@ -30,7 +30,8 @@
       "Bash(grep -v '\\\\[ \\\\]$')",
       "Bash(echo \"exit: $?\")",
       "Bash(mkdir -p \"/Users/sam/.claude/projects/-Users-sam-Documents-Claude-dsa-prep/memory\" && echo ok)",
-      "Bash(git tag *)"
+      "Bash(git tag *)",
+      "Bash(git commit -q -m ' *)"
     ]
   }
 }

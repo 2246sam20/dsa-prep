@@ -6,3 +6,5 @@
 
 | Date | Problem | Diff | Target | Actual | Under/Over |
 |---|---|---|---|---|---|
+| 2026-07-25 | Container With Most Water | Medium | 30 | 16 min | ✅ |
+| 2026-07-25 | 3-Sum | Medium | 30 | 25 min | ✅ |

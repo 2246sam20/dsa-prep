@@ -12,9 +12,9 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 ## Two Pointers — Tag: `two-pointer`
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
-| 1 | Container With Most Water | Medium | https://leetcode.com/problems/container-with-most-water/ | [ ] |
+| 1 | Container With Most Water | Medium | https://leetcode.com/problems/container-with-most-water/ | [x] |
 | 2 | Two Sum (Sorted Array) | Medium | https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/ | [ ] |
-| 3 | 3-Sum | Medium | https://leetcode.com/problems/3sum/ | [ ] |
+| 3 | 3-Sum | Medium | https://leetcode.com/problems/3sum/ | [x] |
 | 4 | Triangle Numbers | Medium | https://leetcode.com/problems/valid-triangle-number/ | [ ] |
 | 5 | Move Zeroes | Easy | https://leetcode.com/problems/move-zeroes/ | [ ] |
 | 6 | Sort Colors | Medium | https://leetcode.com/problems/sort-colors/ | [ ] |

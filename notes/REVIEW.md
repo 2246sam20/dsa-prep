@@ -9,3 +9,5 @@
 
 | File | Problem | Tag | Stage | Review Date | Last Rating | Review Count | Graduated |
 |---|---|---|---|---|---|---|---|
+| container-with-most-water-solved.md | Container With Most Water | two-pointer | 2 | 2026-07-28 | — | 0 | No |
+| 3sum-solved.md | 3-Sum | two-pointer | 3 | 2026-08-01 | — | 0 | No |
