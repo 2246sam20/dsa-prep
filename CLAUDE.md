@@ -113,3 +113,13 @@ When I solve it correctly (either my own solution or after seeing yours):
 
 ## Solved Problems
 @notes/ ← all solved pattern cards live here
+
+## Coach Memory
+Personal preferences, progress, and coaching guidance — kept in-repo so they sync across
+devices (index: @memory/MEMORY.md). Load these each session:
+@memory/response-preferences.md
+@memory/honest-evaluation-preference.md
+@memory/coaching-hint-discipline.md
+@memory/dsa-progress.md
+@memory/interview-mode-roadmap.md
+@memory/git-tag-convention.md

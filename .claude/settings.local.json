@@ -36,7 +36,10 @@
       "Bash(ls -la /Users/sam/.claude/projects/-Users-sam-Documents-Claude-dsa-prep/memory)",
       "Bash(echo \"\")",
       "Bash(echo \"=== notes solved cards ===\")",
-      "Bash(ls notes/*-solved.md)"
+      "Bash(ls notes/*-solved.md)",
+      "Read(//Users/sam/Documents/Claude/**)",
+      "Read(//Users/sam/.claude/**)",
+      "Read(//Users/sam/.claude/projects/**)"
     ]
   }
 }
