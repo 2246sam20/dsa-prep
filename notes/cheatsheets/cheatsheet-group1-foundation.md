@@ -215,7 +215,26 @@ int matched = 0;
 // matched == total unique chars needed → valid window
 ```
 
-⚠️ Watch out: window size = `right - left + 1`. For matched counter, decrement matched only when count goes from 1→0 (just became unmatched), not every time you remove.
+### Two-ends fixed window (prefix + suffix = k) · max-points-cards-solved.md
+When you may take exactly k items but only from the two ENDS of the array, the taken items are
+always some prefix + some suffix. Equivalently, the items you LEAVE form one contiguous block.
+Slide the split: take i from the left, k-i from the right, for every i. O(k), O(1).
+
+```cpp
+int n = a.size();
+int leftsum = 0, rightsum = 0;
+for (int i = 0; i < k; i++) leftsum += a[i];   // prime: all k from left
+int best = leftsum;
+for (int i = 0; i < k; i++) {
+    leftsum  -= a[k - i - 1];                   // give one back from left end
+    rightsum += a[n - i - 1];                   // take one more from right end
+    best = max(best, leftsum + rightsum);
+}
+return best;
+// Complement view: best = total - (min contiguous window of size n-k)  → O(n)
+```
+
+⚠️ Watch out: window size = `right - left + 1`. For matched counter, decrement matched only when count goes from 1→0 (just became unmatched), not every time you remove. Two-ends variant: the opposite-end indices `a[k-i-1]` (left, removing) vs `a[n-i-1]` (right, adding) are an off-by-one trap — re-derive with a tiny example.
 
 ---
 

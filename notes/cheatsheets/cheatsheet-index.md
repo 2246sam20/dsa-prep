@@ -11,6 +11,7 @@ hashset, cycle detection, seen tracking     → § HASHSET              · happy
 hashset, sequence start, consecutive        → § HASHSET              · longest-consecutive-sequence-solved.md
 two pointer, opposite ends, slow fast       → § TWO POINTER
 sliding window, variable, fixed, anagram    → § SLIDING WINDOW
+sliding window, two ends, prefix+suffix, k   → § SLIDING WINDOW       · maximum-points-cards-solved.md
 intervals, merge, overlap, meeting rooms    → § INTERVALS
 treemap, ceiling, floor, firstkey           → § TREEMAP
 string, stringbuilder, char, utilities      → § UTILITIES

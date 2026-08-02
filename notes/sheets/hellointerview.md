@@ -24,7 +24,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
 | 1 | Maximum Sum of Subarrays of Size K | Easy | HI · https://www.hellointerview.com/learn/code | [ ] |
-| 2 | Max Points You Can Obtain From Cards | Medium | https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/ | [ ] |
+| 2 | Max Points You Can Obtain From Cards | Medium | https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/ | [x] |
 | 3 | Max Sum of Distinct Subarrays Length k | Medium | https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/ | [ ] |
 | 4 | Longest Substring Without Repeating Characters | Medium | https://leetcode.com/problems/longest-substring-without-repeating-characters/ | [ ] |
 | 5 | Longest Repeating Character Replacement | Medium | https://leetcode.com/problems/longest-repeating-character-replacement/ | [ ] |

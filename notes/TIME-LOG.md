@@ -8,3 +8,4 @@
 |---|---|---|---|---|---|
 | 2026-07-25 | Container With Most Water | Medium | 30 | 16 min | ✅ |
 | 2026-07-25 | 3-Sum | Medium | 30 | 25 min | ✅ |
+| 2026-08-02 | Maximum Points You Can Obtain from Cards | Medium | 30 | 21 min | ✅ |
