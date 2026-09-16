@@ -25,15 +25,15 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 |---|---|---|---|---|
 | 1 | Maximum Sum of Subarrays of Size K | Easy | HI · https://www.hellointerview.com/learn/code | [ ] |
 | 2 | Max Points You Can Obtain From Cards | Medium | https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/ | [x] |
-| 3 | Max Sum of Distinct Subarrays Length k | Medium | https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/ | [ ] |
+| 3 | Max Sum of Distinct Subarrays Length k | Medium | https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/ | [x] |
 | 4 | Longest Substring Without Repeating Characters | Medium | https://leetcode.com/problems/longest-substring-without-repeating-characters/ | [ ] |
 | 5 | Longest Repeating Character Replacement | Medium | https://leetcode.com/problems/longest-repeating-character-replacement/ | [ ] |
 
 ## Intervals — Tag: `intervals`
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
-| 1 | Can Attend Meetings | Easy | https://leetcode.com/problems/meeting-rooms/ 🔒 | [ ] |
-| 2 | Insert Interval | Medium | https://leetcode.com/problems/insert-interval/ | [ ] |
+| 1 | Can Attend Meetings | Easy | https://leetcode.com/problems/meeting-rooms/ 🔒 | [x] |
+| 2 | Insert Interval | Medium | https://leetcode.com/problems/insert-interval/ | [x] |
 | 3 | Non-Overlapping Intervals | Medium | https://leetcode.com/problems/non-overlapping-intervals/ | [ ] |
 | 4 | Merge Intervals | Medium | https://leetcode.com/problems/merge-intervals/ | [ ] |
 | 5 | Employee Free Time | Hard | https://leetcode.com/problems/employee-free-time/ 🔒 | [ ] |
@@ -44,13 +44,13 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 1 | Valid Parentheses | Easy | https://leetcode.com/problems/valid-parentheses/ | [ ] |
 | 2 | Decode String | Medium | https://leetcode.com/problems/decode-string/ | [ ] |
 | 3 | Longest Valid Parentheses | Hard | https://leetcode.com/problems/longest-valid-parentheses/ | [ ] |
-| 4 | Daily Temperatures | Medium | https://leetcode.com/problems/daily-temperatures/ | [ ] |
+| 4 | Daily Temperatures | Medium | https://leetcode.com/problems/daily-temperatures/ | [x] |
 | 5 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [ ] |
 
 ## Linked List — Tag: `linked-list`
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
-| 1 | Linked List Cycle | Easy | https://leetcode.com/problems/linked-list-cycle/ | [ ] |
+| 1 | Linked List Cycle | Easy | https://leetcode.com/problems/linked-list-cycle/ | [x] |
 | 2 | Palindrome Linked List | Easy | https://leetcode.com/problems/palindrome-linked-list/ | [ ] |
 | 3 | Remove Nth Node From End of List | Medium | https://leetcode.com/problems/remove-nth-node-from-end-of-list/ | [ ] |
 | 4 | Reorder List | Medium | https://leetcode.com/problems/reorder-list/ | [ ] |
@@ -59,14 +59,14 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 ## Binary Search — Tag: `binary-search`
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
-| 1 | Apple Harvest / Koko Eating Bananas | Medium | https://leetcode.com/problems/koko-eating-bananas/ | [ ] |
+| 1 | Apple Harvest / Koko Eating Bananas | Medium | https://leetcode.com/problems/koko-eating-bananas/ | [x] |
 | 2 | Search in Rotated Sorted Array | Medium | https://leetcode.com/problems/search-in-rotated-sorted-array/ | [ ] |
 
 ## Heap — Tag: `heap`
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
 | 1 | Kth Largest Element in an Array | Medium | https://leetcode.com/problems/kth-largest-element-in-an-array/ | [ ] |
-| 2 | K Closest Points to Origin | Medium | https://leetcode.com/problems/k-closest-points-to-origin/ | [ ] |
+| 2 | K Closest Points to Origin | Medium | https://leetcode.com/problems/k-closest-points-to-origin/ | [x] |
 | 3 | Find K Closest Elements | Medium | https://leetcode.com/problems/find-k-closest-elements/ | [ ] |
 | 4 | Merge K Sorted Lists | Hard | https://leetcode.com/problems/merge-k-sorted-lists/ | [ ] |
 

@@ -7,10 +7,10 @@ Pattern Tag: two-pointer / fixed-anchor + opposite-ends
 Time Spent: 25 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-08-01
-- Last Rating: —
-- Review Count: 0
+- Stage: 4
+- Review Date: 2026-08-17
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---
