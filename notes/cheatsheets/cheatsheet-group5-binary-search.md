@@ -213,7 +213,7 @@ return lo;
 - Standard: `search-2d-matrix-solved.md`
 - First/Last: `find-first-last-position-sorted-array-solved.md`
 - Lower bound: `search-insert-position-solved.md`
-- Search on answer: `koko-eating-bananas-solved.md` · `cutting-wood-solved.md`
+- Search on answer: `apple-harvest-solved.md` · `cutting-wood-solved.md`
 - Rotated: `search-rotated-sorted-array-solved.md` · `find-minimum-rotated-sorted-array-solved.md`
 - Peak: `find-peak-element-solved.md`
 - Hard: `median-two-sorted-arrays-solved.md`

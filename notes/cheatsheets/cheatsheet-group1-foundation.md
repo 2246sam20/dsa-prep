@@ -136,13 +136,23 @@ while (left < right) {
     left++; right--;
 }
 
-// Slow / Fast pointer (middle of list, cycle detection)
+// Slow / Fast pointer — MIDDLE of list
 ListNode slow = head, fast = head;
 while (fast != null && fast.next != null) {
     slow = slow.next;
     fast = fast.next.next;
 }
 // slow = middle when fast reaches end
+
+// Slow / Fast pointer — CYCLE DETECTION (Floyd) · card: linked-list-cycle-solved.md
+// Same skeleton, but check equality AFTER moving; fast hitting null = no cycle.
+slow = head; fast = head;
+while (fast != null && fast.next != null) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow == fast) return true;   // collided inside the loop → cycle
+}
+return false;                        // fast fell off the end → no cycle
 
 // Three pointer (sort colors / Dutch flag)
 int lo = 0, mid = 0, hi = arr.length - 1;
@@ -204,6 +214,8 @@ while (right < s.length()) {
 }
 
 // Fixed window — size k (array/index variant)
+// e.g. distinct-subarray max sum: freq map, window valid when map.size()==k,
+// erase key at count 0 on removal → maximum-sum-distinct-subarrays-length-k-solved.md
 for (int right = 0; right < arr.length; right++) {
     // add arr[right] to window
     if (right >= k) { /* remove arr[right - k] from window */ }

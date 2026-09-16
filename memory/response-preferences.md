@@ -15,6 +15,9 @@ Sam's standing preferences for how I work in this repo:
    **Solve artifacts are exempt** (proceed without the gate, normal flow): `notes/*-solved.md`
    cards, `notes/REVIEW.md`, `notes/TIME-LOG.md`, `notes/GAP-DRILLS.md`, per-sheet `[ ]`→`[x]`
    flips, `notes/.session-timer`.
+   **`/dream` is exempt** (confirmed 2026-08-02): invoking it IS the authorization for its
+   `memory/*` writes — run the pass, write, then report what changed. The gate still applies to
+   any memory write *I* initiate on my own, which is the case Sam actually objected to.
 3. **Use the concise-output skill by default** (`mcpmarket-me:concise-output`) — signal over noise, no preambles/meta-commentary, bullets over prose. Sam can toggle it off/on at any time; honor the toggle.
 4. **Keep responses readable** — headers, short bullets, short lines. Concise ≠ cramped.
 

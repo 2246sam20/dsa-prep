@@ -245,7 +245,7 @@ PriorityQueue<Integer> minHeap = new PriorityQueue<>();                         
 
 ## Solved Card Examples
 - Stack: `evaluate-reverse-polish-notation-solved.md` · `valid-parentheses-solved.md`
-- Monotonic Stack: `next-greater-element-i-solved.md` · `sliding-window-maximum-solved.md`
+- Monotonic Stack: `next-greater-element-i-solved.md` · `sliding-window-maximum-solved.md` · `daily-temperatures-solved.md` (distance variant — records `i-idx`, not the value)
 - BFS level-order: `maximum-width-binary-tree-solved.md` · `binary-tree-right-side-view-solved.md`
 - Multi-source BFS: `rotting-oranges-solved.md` · `walls-and-gates-solved.md`
 - Heap: `merge-k-sorted-lists-solved.md` · `find-median-data-stream-solved.md`
