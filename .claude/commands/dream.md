@@ -24,7 +24,7 @@ sessions are visible. The synced `memory/` files are the durable record.
 
 Look for new information worth persisting. Sources in rough priority order:
 
-1. **Solved problem notes** (`notes/`) — scan for any newly added `*-solved.md` files that aren't yet reflected in MEMORY.md's solved problems table
+1. **Solved problem notes** (`notes/`) — scan for any newly added `*-solved.md` files that aren't yet reflected in `memory/dsa-progress.md`
 2. **REVIEW.md** (`notes/REVIEW.md`) — check for stage changes, new problems, or rating patterns not captured in memory
 3. **Existing memories that drifted** — facts that contradict what you see in the notes now
 4. **Transcript search** — if you need specific context (e.g., a mistake pattern or a coaching preference the user expressed), grep the JSONL transcripts narrowly:
@@ -43,7 +43,7 @@ Memory types available:
 - **reference** — where to find things (REVIEW.md, notes/, template paths)
 
 Focus on:
-- Updating the solved problems table in MEMORY.md / project memory when new problems have been added to notes/
+- Updating the progress snapshot in `memory/dsa-progress.md` when new problems have been added to notes/
 - Capturing any recurring mistake patterns observed across recent sessions
 - Converting relative dates to absolute dates (e.g. "yesterday" → 2026-03-24)
 - Deleting or correcting contradicted facts — if a problem's stage has advanced, update it

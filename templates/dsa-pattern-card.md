@@ -1,6 +1,6 @@
 # DSA Pattern Card Template
-# Location: shared/templates/dsa-pattern-card.md
-# Used by: dsa-prep/CLAUDE.md (on solve) and dsa-prep/skills/srs-revision-coach/SKILL.md (on review)
+# Location: templates/dsa-pattern-card.md
+# Used by: CLAUDE.md (on solve) and .claude/skills/srs-revision-coach/SKILL.md (on review)
 # Do NOT edit the SRS Tracking block structure — the skill reads these exact field names
 
 ---

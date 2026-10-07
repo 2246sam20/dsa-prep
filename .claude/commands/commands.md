@@ -4,7 +4,7 @@ List every custom slash command in this repo with a one-line description.
 2. For each, read the file and distill its purpose into ONE short line (≤ 12 words).
    Note its argument if it takes one, e.g. `/pattern <tag>`, `/sheet [id]`.
 3. Print a single aligned table, roughly in daily-use order
-   (start, review-dsa, pattern, retry, status, sheet, lang, dream, commands):
+   (start, review-dsa, pattern, retry, interview, status, sheet, lang, dream, commands):
 ```
 Command            What it does
 /start             ...

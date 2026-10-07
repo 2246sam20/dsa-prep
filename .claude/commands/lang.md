@@ -17,7 +17,7 @@ Switch with /lang <language>  (e.g. cpp, java, python)
    - `python`, `py` → **Python 3**
    - `js`, `javascript`, `typescript`, `ts`, `go`, `golang`, `rust`, `c#`, `csharp`, `kotlin` → that language (accept any reasonable language the user names)
 2. Edit the `Active Language:` line in @CLAUDE.md to the canonical name, keeping the
-   `— switch with /lang <language>` suffix.
+   `— switch with /lang <language>` suffix. Apply the same edit to @AGENTS.md (an identical mirror of CLAUDE.md).
 3. Confirm:
 ```
 Active language → <language>

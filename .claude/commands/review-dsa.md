@@ -1,11 +1,12 @@
 Load @.claude/skills/srs-revision-coach/SKILL.md for interval calculations and mode assignment.
+Also load @memory/review-scoring-weights.md — it sets how errors are weighted when rating.
 
-Then run a revision session over @dsa-prep/notes/ using this flow:
+Then run a revision session over @notes/ using this flow:
 
 ## Step 1 — Setup
 Ask: "Done a new problem today? (Recommended: do one first before reviews.)"
 Ask: "How much time do you have? (minutes)"
-Read @dsa-prep/notes/REVIEW.md and @dsa-prep/notes/GAP-DRILLS.md.
+Read @notes/REVIEW.md and @notes/GAP-DRILLS.md.
 If GAP-DRILLS.md has open gaps, show them before the session plan so the user is aware.
   - For each open gap, grep the relevant solved note file(s) for "Problem Link" and include the URL in the gap table.
   - Column order: Pattern | Type | Drill | Problem Link | Status
@@ -60,7 +61,7 @@ When saving a card after a first solve (not a review), set Stage based on MAANG 
 - 3/5 and below → Stage 1 (standard 1-day review)
 
 Graduation: when Stage hits 6 with Strong, output graduation notice and
-append to @dsa-prep/notes/GRADUATED.md: name | tag | date | next ping +90 days
+append to @notes/GRADUATED.md: name | tag | date | next ping +90 days
 
 ## Step 5 — Session Summary
 Always show at the end:
