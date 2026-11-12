@@ -91,7 +91,7 @@ Exception: with more than 10 cards due, `/start` calls a review-only day until t
 ║ `hint`           ║ One-sentence intuition — no algorithm name            ║
 ║ `hint hint`      ║ Slightly more concrete — still no pattern name        ║
 ║ `hint hint hint` ║ Pattern name + relevant cheatsheet section            ║
-║ `stuck`          ║ Full Pattern Recognition Framework (SIZE/SHAPE/SMELL) ║
+║ `stuck`          ║ Pattern Recognition Framework (SIZE/ASK/MATCH/BRUTE)  ║
 ║ `code`           ║ Full Java 21 solution + dry run + complexity          ║
 ╚══════════════════╩═══════════════════════════════════════════════════════╝
 

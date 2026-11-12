@@ -51,11 +51,28 @@ When I'm working through the problem on my own:
   - Example good hint: "What if you thought about what each element needs from its neighbors?"
   - Example bad hint: "This is a sliding window problem"
 - If I say "stuck" → run the Pattern Recognition Framework step by step:
-  1. SIZE: What is n? · n≤20 → brute OK · n≤10³ → O(n²) OK · n≤10⁶ → need O(n log n)
-  2. SHAPE: sorted → binary search · tree/graph → DFS/BFS · subarray/string → sliding window · matrix → DFS/BFS
-  3. SMELL: count ways → DP · shortest path → BFS/Dijkstra · all combos → backtracking · max/min optimal → greedy or DP
-  4. MATCH: look up @notes/cheatsheets/cheatsheet-index.md — which template fits 70%+? Surface that section.
-  5. BRUTE: if nothing matches → write O(n²) or O(2ⁿ) brute force, identify the bottleneck — that bottleneck IS the pattern
+  1. SIZE: What is n? Budget is about 10⁷ simple operations — read the constraint, derive what is affordable:
+     - n ≤ 10–12 → O(n!) · permutations
+     - n ≤ 20–25 → O(2ⁿ) · subsets, backtracking, bitmask
+     - n ≤ 500 → O(n³) · triple loop, interval DP
+     - n ≤ 5,000 → O(n²) · nested loops, 2D DP
+     - n ≤ 10⁵–10⁶ → O(n log n) or O(n) · sort, heap, two pointers, window, hashmap
+     - n ≥ 10⁸ → O(log n) or O(1) · binary search on the value, maths
+  2. ASK: go down these questions in order — the first "yes" wins:
+     1. Graph or grid of connected cells? Shortest path: unweighted → BFS, weighted → Dijkstra.
+        Prerequisite ordering → topological sort. Groups or connectivity → DFS or union-find.
+     2. Tree? Answer per level → BFS. Otherwise DFS — post-order if a node needs its children's results.
+     3. Sorted input, or "if x works then every larger x works"? → binary search, on index or on the answer.
+     4. Contiguous subarray or substring? Window stays valid as it grows and shrinks → sliding window.
+        Negatives or exact sum → prefix sum + hashmap. Next greater or smaller → monotonic stack.
+     5. Pairs or triplets in a sortable array, or in-place partition? → two pointers.
+     6. Intervals? → sort, then sweep (by start to merge, by end to keep the most).
+     7. K-th, top-K, or repeatedly take the smallest or largest? → heap.
+     8. Must list every combination, permutation or path? → backtracking.
+     9. Count ways, or max/min over choices? A local choice never needs undoing → greedy. Otherwise → DP.
+     10. Just need fast lookup, counting or dedupe? → hashmap or set.
+  3. MATCH: look up @notes/cheatsheets/cheatsheet-index.md — which template fits 70%+? Surface that section.
+  4. BRUTE: if nothing matches → write O(n²) or O(2ⁿ) brute force, identify the bottleneck — that bottleneck IS the pattern
   Then give a one-sentence real-world analogy for whichever pattern surfaced.
 - If I say "hint hint" → slightly more concrete, but still no algorithm name
 - If I say "hint hint hint" → name the pattern/technique AND surface the relevant cheatsheet section from @notes/cheatsheets/ using cheatsheet-index.md

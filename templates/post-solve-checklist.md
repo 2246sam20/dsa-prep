@@ -44,6 +44,11 @@ If the solved problem exists in any sheet under @notes/sheets/, flip its `Done` 
 This keeps the picker from ever re-serving it. If the problem isn't in any sheet (e.g. an
 ad-hoc problem from a link I pasted), skip this step — no row to flip.
 
+### 5c. Close a matching gap drill
+If the solved problem appears in an `Open` row of @notes/GAP-DRILLS.md (match by problem name or link),
+mark that row `Closed` — whichever session the row was added in. Then show the row's "what's different"
+note as one line of contrast against the earlier problem. No matching row → skip.
+
 ### 6. Pattern Lock announcement
 - Stage 1 or 2: "🏃 Sprint active — /review-dsa will run Sprint Mode for the next 2 reviews."
 - Stage 3 (5/5 clean solve): "Pattern locked — sprint skipped. Next review in 7 days."
@@ -56,6 +61,7 @@ Count problems in @notes/REVIEW.md that share this pattern tag.
   2. **Also add it to @notes/GAP-DRILLS.md as Open** (safety net if session ends before it's solved):
      `| [tag] | Conceptual | Solve [Problem Name] ([LC link]) — [one line on what's different from today's problem] | Open | [today] |`
   3. If the user solves it in the same session → mark that GAP-DRILLS row Closed immediately after the card is saved.
+     (Solved in a later session → step 5c closes it then; `/start` Check 2 is what serves it.)
 - If ≥ 3: announce "Pattern solid at 3+ problems. Ready for a new pattern when you are."
 
 Always announce this — never wait for the user to ask.
