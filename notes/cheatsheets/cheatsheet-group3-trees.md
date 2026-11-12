@@ -16,8 +16,6 @@ DFS recursive (Group 1 concept)
     │       └──► DFS with return value (balanced tree, LCA)
     │
     └──► Tree BFS (level order) ← uses Queue from Group 2
-            │
-            └──► Vertical order traversal (BFS + TreeMap)
 ```
 
 ---
@@ -176,6 +174,34 @@ while (!queue.isEmpty()) {
 // OR reverse pre-order DFS: root → right → left, first node at each depth
 ```
 
+### Variant — position-indexed BFS (max width, gap-aware spans)
+# Use when: the answer depends on where nodes sit in a *complete* tree, nulls included (max width of binary tree).
+# Position of children: 2p+1 / 2p+2 (root = 0). Width of a level = last − first + 1.
+# Trap: positions grow like 2^depth — re-base to the level's first position AND use long long.
+
+```cpp
+int maxWidth(TreeNode* root) {
+    if (!root) return 0;
+    queue<pair<TreeNode*, long long>> q;
+    q.push({root, 0});
+    long long best = 0;
+    while (!q.empty()) {
+        int sz = q.size();                       // snapshot the level
+        long long first = q.front().second, last = first;
+        for (int i = 0; i < sz; i++) {
+            auto [node, pos] = q.front(); q.pop();
+            last = pos;
+            long long p = pos - first;           // re-base: keep numbers small
+            if (node->left)  q.push({node->left,  2 * p + 1});
+            if (node->right) q.push({node->right, 2 * p + 2});
+        }
+        best = max(best, last - first + 1);
+    }
+    return (int)best;
+}
+// Don't use 0 as a "first not set" sentinel — position 0 is valid.
+```
+
 ---
 
 ## ── CONSTRUCT TREE FROM TRAVERSALS ─────────────────────────────────────────
@@ -221,19 +247,5 @@ TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
 
 ---
 
-## Your Recurring Mistakes — Group 3
-- **Global variable**: updating it in the return value instead of separately
-- **BST validation**: using Integer bounds instead of Long — fails on extreme values
-- **Sentinel pattern**: not checking -1 immediately after recursive call
-- **Level-order**: forgetting `int size = queue.size()` snapshot — corrupts level boundary
-- **LCA**: not handling the case where left AND right are both non-null
-
----
-
 ## Solved Card Examples
-- Post-order global: `diameter-binary-tree-solved.md` · `binary-tree-maximum-path-sum-solved.md`
-- BST: `validate-bst-solved.md` · `kth-smallest-bst-solved.md`
-- Tree BFS: `maximum-width-binary-tree-solved.md` · `vertical-order-traversal-solved.md`
-- Construct: `construct-binary-tree-preorder-inorder-solved.md`
-- LCA: `lowest-common-ancestor-binary-tree-solved.md`
-- Serialize: `serialize-deserialize-binary-tree-solved.md`
+- BST: `validate-bst-solved.md`

@@ -5,10 +5,10 @@ Pattern Tag: intervals
 Time Spent: 42 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-08-22
+- Stage: 5
+- Review Date: 2026-12-05
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 3
 - Graduated: No
 
 ---

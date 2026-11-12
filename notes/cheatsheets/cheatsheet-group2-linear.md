@@ -11,7 +11,7 @@ Array / HashMap (Group 1)
     │
     ├──► Stack → Monotonic Stack (next greater, largest rectangle)
     │
-    └──► Queue → BFS → Multi-source BFS → 0-1 BFS
+    └──► Queue → BFS → Multi-source BFS
                   │
                   └──► Heap (priority-ordered BFS = Dijkstra → see Group 4)
 ```
@@ -179,8 +179,7 @@ PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
 
 // Custom comparator — int[] sorted by index 1 ascending
-// ⚠️ subtraction trick can overflow for large/negative values — prefer comparingInt
-PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);  // unsafe if values can overflow
+PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);
 
 // Safe alternatives (prefer these):
 PriorityQueue<int[]> minPq = new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));        // min-heap by index 1
@@ -234,19 +233,5 @@ PriorityQueue<Integer> minHeap = new PriorityQueue<>();                         
 
 ---
 
-## Your Recurring Mistakes — Group 2
-- **Stack type**: using `Stack<>` instead of `Deque<>` / `ArrayDeque<>`
-- **Monotonic stack**: storing values instead of indices — can't fill result array
-- **Level-order BFS**: capturing `queue.size()` inside the loop instead of before it
-- **Multi-source BFS**: seeding sources one at a time instead of all upfront
-- **Heap comparator**: integer subtraction overflow for extreme values
-
----
-
 ## Solved Card Examples
-- Stack: `evaluate-reverse-polish-notation-solved.md` · `valid-parentheses-solved.md`
-- Monotonic Stack: `next-greater-element-i-solved.md` · `sliding-window-maximum-solved.md` · `daily-temperatures-solved.md` (distance variant — records `i-idx`, not the value)
-- BFS level-order: `maximum-width-binary-tree-solved.md` · `binary-tree-right-side-view-solved.md`
-- Multi-source BFS: `rotting-oranges-solved.md` · `walls-and-gates-solved.md`
-- Heap: `merge-k-sorted-lists-solved.md` · `find-median-data-stream-solved.md`
-- BFS trick (carry-forward): `nested-list-weight-sum-ii-solved.md`
+- Monotonic Stack: `daily-temperatures-solved.md` (distance variant — records `i-idx`, not the value)

@@ -128,6 +128,20 @@ while (left < right) {
     else right--;
 }
 
+// Opposite ends — FIX LARGEST + COUNT PAIRS (triangle / "pair beats a target") · card: valid-triangle-number-solved.md
+// Sort first. Outer loop fixes the target (largest side) from the END; pointers scan the prefix [0..i-1].
+// sum > target → every left..right-1 pairs with right: count right-left in one step, right--.
+// sum <= target → left is too small for ALL remaining partners: left++. Pointers never reset within an i.
+Arrays.sort(arr);
+int cnt = 0;
+for (int i = arr.length - 1; i >= 2; i--) {
+    int left = 0, right = i - 1;
+    while (left < right) {
+        if (arr[left] + arr[right] > arr[i]) { cnt += right - left; right--; }
+        else left++;
+    }
+}
+
 // Skip non-valid characters (palindrome pattern)
 while (left < right) {
     while (left < right && !Character.isLetterOrDigit(s.charAt(left))) left++;
@@ -143,6 +157,23 @@ while (fast != null && fast.next != null) {
     fast = fast.next.next;
 }
 // slow = middle when fast reaches end
+
+// Slow / Fast pointer — REVERSE SECOND HALF + COMPARE (palindrome) · card: palindrome-linked-list-solved.md
+// Reverse from slow (not slow.next): odd → shared middle compares to itself; even → exact halves.
+// Loop on the reversed half (t2) — it is never longer than the first. Mutates the list.
+ListNode prev = null;
+while (slow != null) {
+    ListNode nxt = slow.next;
+    slow.next = prev;
+    prev = slow;
+    slow = nxt;
+}
+ListNode t1 = head, t2 = prev;
+while (t2 != null) {
+    if (t1.val != t2.val) return false;
+    t1 = t1.next; t2 = t2.next;
+}
+return true;
 
 // Slow / Fast pointer — CYCLE DETECTION (Floyd) · card: linked-list-cycle-solved.md
 // Same skeleton, but check equality AFTER moving; fast hitting null = no cycle.
@@ -176,6 +207,7 @@ for (int right = 0; right < nums.length; right++) {
 ```
 
 ⚠️ Watch out: skip condition must ALSO check `left < right` — pointers can cross during skipping. Always guard both inner while loops.
+⚠️ Watch out (count-pairs): fix the LARGEST side, not the smallest. Fixing the smallest leaves both moves "helpful" on failure, so `right--` drops pairs a bigger `left` would validate → undercount. Strict `>` (== is degenerate).
 
 ---
 
@@ -227,7 +259,7 @@ int matched = 0;
 // matched == total unique chars needed → valid window
 ```
 
-### Two-ends fixed window (prefix + suffix = k) · max-points-cards-solved.md
+### Two-ends fixed window (prefix + suffix = k) · maximum-points-cards-solved.md
 When you may take exactly k items but only from the two ENDS of the array, the taken items are
 always some prefix + some suffix. Equivalently, the items you LEAVE form one contiguous block.
 Slide the split: take i from the left, k-i from the right, for every i. O(k), O(1).
@@ -283,6 +315,29 @@ return endTimes.size();   // rooms needed
 ```
 
 ⚠️ Watch out: merge end = `Math.max(current[1], next[1])` NOT just `next[1]`. A smaller interval can be fully contained inside a larger one.
+
+### Variant — greedy sort-by-end (minimum removals so the rest don't overlap)
+# Real world: booking back-to-back talks in one hall — on a clash keep the talk that finishes first.
+# Use when: "min intervals to remove / max intervals you can keep" (Non-Overlapping Intervals, Minimum Arrows to Burst Balloons)
+# Sort by END (not start). On overlap drop curr and KEEP prev (earlier end). Touching endpoints = no overlap (`<`).
+
+```cpp
+int eraseOverlapIntervals(vector<vector<int>>& intervals) {
+    if (intervals.empty()) return 0;
+    sort(intervals.begin(), intervals.end(),
+         [](const vector<int>& a, const vector<int>& b) { return a[1] < b[1]; });
+
+    int prevEnd = intervals[0][1];
+    int cnt = 0;
+    for (int i = 1; i < (int)intervals.size(); i++) {
+        if (intervals[i][0] < prevEnd) cnt++;       // overlap → drop curr
+        else prevEnd = intervals[i][1];             // keep curr
+    }
+    return cnt;                                      // min removals
+}
+```
+
+⚠️ Watch out: the heap / max-overlap (rooms) snippet above counts concurrency, NOT removals — chain [1,3],[2,5],[4,7],[6,9],[8,11],[10,13] has max overlap 2 but needs 3 removals. Never move `prevEnd` on an overlap.
 
 ---
 
@@ -341,19 +396,3 @@ List.copyOf(list);            // immutable copy
 new ArrayList<>(list);        // mutable copy
 new ArrayList<>(Arrays.asList(1, 2, 3));
 ```
-
----
-
-## Your Recurring Mistakes — Group 1
-- **Prefix sum**: forgetting size is `n+1`, not `n`
-- **Sliding window size**: using `right - left` instead of `right - left + 1`
-- **Skip condition in two pointer**: inner while missing `left < right` guard
-- **Merge intervals**: using `next[1]` as new end instead of `Math.max(current[1], next[1])`
-
----
-
-## Solved Card Examples
-- Two Pointer: `valid-palindrome-solved.md` · `triplet-sum-to-zero-solved.md`
-- Sliding Window: `minimum-window-substring-solved.md` · `find-all-anagrams-solved.md`
-- Prefix Sum: `subarray-sum-equals-k-solved.md` · `range-sum-query-immutable-solved.md`
-- Intervals: `merge-intervals-solved.md` · `non-overlapping-intervals-solved.md`

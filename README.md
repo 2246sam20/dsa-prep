@@ -74,6 +74,7 @@ New problem first. Reviews after. Never mix.
 ║ /status        ║ Stage distribution + what's overdue                          ║
 ║ /sheet [id]    ║ Show or switch the active problem-bank sheet                 ║
 ║ /lang [lang]   ║ Show or switch the coach's coding language                   ║
+║ /dashboard     ║ Rebuild the progress dashboard (add `open` to view it)       ║
 ║ /commands      ║ List all commands with one-line descriptions                 ║
 ╚════════════════╩══════════════════════════════════════════════════════════════╝
 

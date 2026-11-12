@@ -1,5 +1,5 @@
 # Group 8 — Advanced Structures
-# Patterns: Trie · Heap Design · Segment Tree (future)
+# Patterns: Trie · Heap Design
 # Prerequisite: Group 1 (HashMap), Group 2 (Heap/Queue), Group 3 (Tree DFS)
 # Daily read: open when working on Trie or design problems (3 min)
 
@@ -10,14 +10,10 @@
 Tree DFS (Group 3) + HashMap (Group 1)
     │
     └──► Trie (prefix tree — 26-ary tree of characters)
-              │
-              └──► Trie + DFS backtracking (Word Search II)
 
 Heap (Group 2)
     │
     └──► Heap Design (Min Heap from scratch — sift-up / sift-down)
-
-(future) Segment Tree — range queries with updates
 ```
 
 ---
@@ -142,19 +138,3 @@ class MinHeap {
 ```
 
 ⚠️ Watch out: `buildHeap` starts sift-down from `size / 2` (last parent), NOT from the last element. Going bottom-up with sift-down is O(n). Going top-down with sift-up is O(n log n).
-
----
-
-## Your Recurring Mistakes — Group 8
-- **Trie search vs startsWith**: checking `isEnd` in startsWith (should NOT be there)
-- **Wildcard search**: returning true immediately instead of checking all children when `c == '.'`
-- **Heap buildHeap**: starting sift-down from last element instead of `size / 2`
-- **Trie insert**: forgetting `node.isEnd = true` at the end — word never found
-
----
-
-## Solved Card Examples
-- Trie: `implement-trie-solved.md`
-- Trie + wildcard: `design-add-search-words-solved.md`
-- Trie + backtracking: `word-search-ii-solved.md`
-- Heap design: `min-heap-construction-solved.md`

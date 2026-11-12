@@ -7,10 +7,10 @@ Pattern Tag: binary-search / search-on-answer
 Time Spent: 13 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-08-21
-- Last Rating: —
-- Review Count: 0
+- Stage: 5
+- Review Date: 2026-12-04
+- Last Rating: Strong
+- Review Count: 2
 - Graduated: No
 
 ---

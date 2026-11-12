@@ -125,6 +125,37 @@ boolean feasible(int[] piles, int k, int H) {
 
 ⚠️ Watch out: ceiling division = `(value + divisor - 1) / divisor`. Don't use `Math.ceil((double)value / divisor)` — floating point errors will haunt you.
 
+### Variant — greedy-pack predicate (minimize the MAX contiguous block sum)
+# Real world: couriers each take one unbroken stretch of a conveyor belt; cap how heavy a stretch may be.
+# Use when: "split into k contiguous parts, minimize the largest part sum" (Split Array Largest Sum, Capacity To Ship Packages)
+# Predicate is a running-sum pack (contiguity), NOT a per-item ceil. lo = max(nums), hi = sum(nums).
+
+```cpp
+// Can nums be packed into <= k contiguous blocks, each with sum <= cap?
+bool check(int cap, int k, vector<int>& nums) {
+    int cnt = 1, cur = 0;
+    for (int x : nums) {
+        cur += x;
+        if (cur > cap) {      // x overflows: it opens a new block
+            cur = x;
+            cnt++;
+        }
+    }
+    return cnt <= k;
+}
+
+int lo = *max_element(nums.begin(), nums.end());   // heaviest single task
+int hi = accumulate(nums.begin(), nums.end(), 0);  // one worker takes all
+while (lo <= hi) {                                 // closed-interval form
+    int mid = lo + (hi - lo) / 2;
+    if (check(mid, k, nums)) hi = mid - 1;         // feasible → look lower
+    else                     lo = mid + 1;         // infeasible → look higher
+}
+return lo;                                         // first feasible cap
+```
+
+⚠️ Watch out: feasible → `hi = mid - 1` (minimizing), return `lo`. New block starts with `x` (`cur = x`), count starts at 1, and use `cnt <= k` not `== k`.
+
 ---
 
 ## ── ROTATED SORTED ARRAY ────────────────────────────────────────────────────
@@ -199,21 +230,6 @@ return lo;
 
 ---
 
-## Your Recurring Mistakes — Group 5
-- **Overflow**: using `(lo + hi) / 2` instead of `lo + (hi - lo) / 2`
-- **Lower bound**: using `hi = arr.length - 1` instead of `hi = arr.length`
-- **Lower bound**: using `lo <= hi` instead of `lo < hi`
-- **Search on answer**: using floating point ceiling instead of integer ceiling `(v + d - 1) / d`
-- **Rotated array**: using `<` instead of `<=` in `arr[lo] <= arr[mid]` — misses 2-element edge case
-- **First occurrence**: returning immediately on match instead of saving + continuing left
-
----
-
 ## Solved Card Examples
-- Standard: `search-2d-matrix-solved.md`
-- First/Last: `find-first-last-position-sorted-array-solved.md`
-- Lower bound: `search-insert-position-solved.md`
-- Search on answer: `apple-harvest-solved.md` · `cutting-wood-solved.md`
-- Rotated: `search-rotated-sorted-array-solved.md` · `find-minimum-rotated-sorted-array-solved.md`
-- Peak: `find-peak-element-solved.md`
-- Hard: `median-two-sorted-arrays-solved.md`
+- Search on answer: `apple-harvest-solved.md`
+- Search on answer (greedy-pack predicate): `split-array-largest-sum-solved.md`

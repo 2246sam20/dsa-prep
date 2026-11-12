@@ -7,10 +7,10 @@ Pattern Tag: heap
 Time Spent: 20 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-08-27
-- Last Rating: —
-- Review Count: 0
+- Stage: 5
+- Review Date: 2026-12-05
+- Last Rating: Strong
+- Review Count: 2
 - Graduated: No
 
 ---

@@ -47,7 +47,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 1 | Valid Parentheses | Easy | https://leetcode.com/problems/valid-parentheses/ | [ ] |
 | 2 | Min Stack | Medium | https://leetcode.com/problems/min-stack/ | [ ] |
 | 3 | Evaluate Reverse Polish Notation | Medium | https://leetcode.com/problems/evaluate-reverse-polish-notation/ | [ ] |
-| 4 | Generate Parentheses | Medium | https://leetcode.com/problems/generate-parentheses/ | [ ] |
+| 4 | Generate Parentheses | Medium | https://leetcode.com/problems/generate-parentheses/ | [x] |
 | 5 | Daily Temperatures | Medium | https://leetcode.com/problems/daily-temperatures/ | [ ] |
 | 6 | Car Fleet | Medium | https://leetcode.com/problems/car-fleet/ | [ ] |
 | 7 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [ ] |
@@ -59,7 +59,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 2 | Search a 2D Matrix | Medium | https://leetcode.com/problems/search-a-2d-matrix/ | [ ] |
 | 3 | Koko Eating Bananas | Medium | https://leetcode.com/problems/koko-eating-bananas/ | [ ] |
 | 4 | Find Minimum in Rotated Sorted Array | Medium | https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/ | [ ] |
-| 5 | Search in Rotated Sorted Array | Medium | https://leetcode.com/problems/search-in-rotated-sorted-array/ | [ ] |
+| 5 | Search in Rotated Sorted Array | Medium | https://leetcode.com/problems/search-in-rotated-sorted-array/ | [x] |
 | 6 | Time Based Key-Value Store | Medium | https://leetcode.com/problems/time-based-key-value-store/ | [ ] |
 | 7 | Median of Two Sorted Arrays | Hard | https://leetcode.com/problems/median-of-two-sorted-arrays/ | [ ] |
 
@@ -118,7 +118,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 ## Backtracking — Tag: `backtracking`
 | # | Problem | Diff | LeetCode | Done |
 |---|---|---|---|---|
-| 1 | Subsets | Medium | https://leetcode.com/problems/subsets/ | [ ] |
+| 1 | Subsets | Medium | https://leetcode.com/problems/subsets/ | [x] |
 | 2 | Combination Sum | Medium | https://leetcode.com/problems/combination-sum/ | [ ] |
 | 3 | Permutations | Medium | https://leetcode.com/problems/permutations/ | [ ] |
 | 4 | Subsets II | Medium | https://leetcode.com/problems/subsets-ii/ | [ ] |
@@ -138,9 +138,9 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 5 | Rotting Oranges | Medium | https://leetcode.com/problems/rotting-oranges/ | [ ] |
 | 6 | Pacific Atlantic Water Flow | Medium | https://leetcode.com/problems/pacific-atlantic-water-flow/ | [ ] |
 | 7 | Surrounded Regions | Medium | https://leetcode.com/problems/surrounded-regions/ | [ ] |
-| 8 | Course Schedule | Medium | https://leetcode.com/problems/course-schedule/ | [ ] |
+| 8 | Course Schedule | Medium | https://leetcode.com/problems/course-schedule/ | [x] |
 | 9 | Course Schedule II | Medium | https://leetcode.com/problems/course-schedule-ii/ | [ ] |
-| 10 | Graph Valid Tree 🔒 | Medium | https://leetcode.com/problems/graph-valid-tree/ | [ ] |
+| 10 | Graph Valid Tree 🔒 | Medium | https://leetcode.com/problems/graph-valid-tree/ | [x] |
 | 11 | Number of Connected Components in an Undirected Graph 🔒 | Medium | https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/ | [ ] |
 | 12 | Redundant Connection | Medium | https://leetcode.com/problems/redundant-connection/ | [ ] |
 | 13 | Word Ladder | Hard | https://leetcode.com/problems/word-ladder/ | [ ] |
@@ -150,10 +150,10 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 |---|---|---|---|---|
 | 1 | Reconstruct Itinerary | Hard | https://leetcode.com/problems/reconstruct-itinerary/ | [ ] |
 | 2 | Min Cost to Connect All Points | Medium | https://leetcode.com/problems/min-cost-to-connect-all-points/ | [ ] |
-| 3 | Network Delay Time | Medium | https://leetcode.com/problems/network-delay-time/ | [ ] |
+| 3 | Network Delay Time | Medium | https://leetcode.com/problems/network-delay-time/ | [x] |
 | 4 | Swim in Rising Water | Hard | https://leetcode.com/problems/swim-in-rising-water/ | [ ] |
 | 5 | Alien Dictionary 🔒 | Hard | https://leetcode.com/problems/alien-dictionary/ | [ ] |
-| 6 | Cheapest Flights Within K Stops | Medium | https://leetcode.com/problems/cheapest-flights-within-k-stops/ | [ ] |
+| 6 | Cheapest Flights Within K Stops | Medium | https://leetcode.com/problems/cheapest-flights-within-k-stops/ | [x] |
 
 ## 1-D Dynamic Programming — Tag: `dp-1d`
 | # | Problem | Diff | LeetCode | Done |
@@ -164,18 +164,18 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 4 | House Robber II | Medium | https://leetcode.com/problems/house-robber-ii/ | [ ] |
 | 5 | Longest Palindromic Substring | Medium | https://leetcode.com/problems/longest-palindromic-substring/ | [ ] |
 | 6 | Palindromic Substrings | Medium | https://leetcode.com/problems/palindromic-substrings/ | [ ] |
-| 7 | Decode Ways | Medium | https://leetcode.com/problems/decode-ways/ | [ ] |
+| 7 | Decode Ways | Medium | https://leetcode.com/problems/decode-ways/ | [x] |
 | 8 | Coin Change | Medium | https://leetcode.com/problems/coin-change/ | [ ] |
 | 9 | Maximum Product Subarray | Medium | https://leetcode.com/problems/maximum-product-subarray/ | [ ] |
-| 10 | Word Break | Medium | https://leetcode.com/problems/word-break/ | [ ] |
+| 10 | Word Break | Medium | https://leetcode.com/problems/word-break/ | [x] |
 | 11 | Longest Increasing Subsequence | Medium | https://leetcode.com/problems/longest-increasing-subsequence/ | [ ] |
 | 12 | Partition Equal Subset Sum | Medium | https://leetcode.com/problems/partition-equal-subset-sum/ | [ ] |
 
 ## 2-D Dynamic Programming — Tag: `dp-2d`
 | # | Problem | Diff | LeetCode | Done |
 |---|---|---|---|---|
-| 1 | Unique Paths | Medium | https://leetcode.com/problems/unique-paths/ | [ ] |
-| 2 | Longest Common Subsequence | Medium | https://leetcode.com/problems/longest-common-subsequence/ | [ ] |
+| 1 | Unique Paths | Medium | https://leetcode.com/problems/unique-paths/ | [x] |
+| 2 | Longest Common Subsequence | Medium | https://leetcode.com/problems/longest-common-subsequence/ | [x] |
 | 3 | Best Time to Buy and Sell Stock with Cooldown | Medium | https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/ | [ ] |
 | 4 | Coin Change II | Medium | https://leetcode.com/problems/coin-change-ii/ | [ ] |
 | 5 | Target Sum | Medium | https://leetcode.com/problems/target-sum/ | [ ] |
@@ -203,7 +203,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 |---|---|---|---|---|
 | 1 | Insert Interval | Medium | https://leetcode.com/problems/insert-interval/ | [ ] |
 | 2 | Merge Intervals | Medium | https://leetcode.com/problems/merge-intervals/ | [ ] |
-| 3 | Non-overlapping Intervals | Medium | https://leetcode.com/problems/non-overlapping-intervals/ | [ ] |
+| 3 | Non-overlapping Intervals | Medium | https://leetcode.com/problems/non-overlapping-intervals/ | [x] |
 | 4 | Meeting Rooms 🔒 | Easy | https://leetcode.com/problems/meeting-rooms/ | [ ] |
 | 5 | Meeting Rooms II 🔒 | Medium | https://leetcode.com/problems/meeting-rooms-ii/ | [ ] |
 | 6 | Minimum Interval to Include Each Query | Hard | https://leetcode.com/problems/minimum-interval-to-include-each-query/ | [ ] |

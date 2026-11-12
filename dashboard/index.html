@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Quest — DSA progress</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0c0c0d;
+  --surface-1: #1a1a19;
+  --surface-2: #262624;
+  --line: #f0efec;
+  --line-soft: #3a3a37;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8f8e85;
+  --accent: #9085e9;
+  /* stage ramp: one hue, brighter = higher stage */
+  --s1: #184f95; --s2: #256abf; --s3: #3987e5; --s4: #6da7ec; --s5: #9ec5f4; --s6: #cde2fb;
+  /* activity ramp */
+  --a1: #12775a; --a2: #2fd09a;
+  /* status: always paired with an icon and a label */
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text-primary);
+  font: 13px/1.5 var(--mono); letter-spacing: .02em;
+}
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; }
+.caps { text-transform: uppercase; letter-spacing: .12em; }
+.muted { color: var(--text-muted); }
+.sec { color: var(--text-secondary); }
+
+header.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-bottom: 3px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+}
+.logo { font-size: 17px; font-weight: 800; letter-spacing: .28em; }
+.logo b { color: var(--accent); }
+
+.panel {
+  background: var(--surface-1); border: 3px solid var(--line);
+  box-shadow: 6px 6px 0 var(--line-soft); padding: 16px;
+}
+h2 {
+  font-size: 14px; margin: 34px 0 14px; font-weight: 800; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .16em;
+  border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 4px;
+}
+h2 span { color: var(--text-muted); }
+.panel > h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+
+/* banner */
+.banner { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; }
+.banner .ready { color: var(--a2); font-size: 11px; letter-spacing: .14em; }
+.banner .headline { font-size: 26px; font-weight: 800; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase; margin: 4px 0 12px; }
+.boss { text-align: center; max-width: 230px; }
+.boss .tag { font-size: 11px; letter-spacing: .14em; color: var(--text-secondary); }
+.boss .name { font-size: 12px; margin-top: 4px; }
+
+.bar { height: 14px; background: var(--surface-2); border: 2px solid var(--line-soft); }
+.bar > i {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--text-primary) 0 8px, transparent 8px 10px);
+}
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+.tile { background: var(--surface-1); border: 3px solid var(--line-soft); padding: 12px 14px; }
+.tile .k { font-size: 11px; color: var(--text-secondary); letter-spacing: .14em; text-transform: uppercase; }
+.tile .v { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 2px 0; }
+.tile .v small { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+.tile .d { font-size: 11px; color: var(--text-muted); }
+
+/* zones */
+.zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 18px; }
+button.zone {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface-1); border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line-soft);
+  padding: 14px; min-height: 172px;
+}
+button.zone:hover, button.zone:focus-visible { outline: none; border-color: var(--accent); box-shadow: 6px 6px 0 var(--accent); transform: translate(-1px, -1px); }
+button.zone.empty { border-color: var(--line-soft); }
+.zone-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .14em; color: var(--text-muted); }
+.zone h3 { margin: 0; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; flex: 1; }
+.zone-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); letter-spacing: .08em; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 8px; min-height: 18px; }
+.stg { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.stg i { width: 10px; height: 10px; display: inline-block; }
+.flag { font-size: 11px; white-space: nowrap; }
+.flag i { font-style: normal; font-weight: 800; margin-right: 4px; }
+.flag.good i { color: var(--good); } .flag.warning i { color: var(--warning); } .flag.critical i { color: var(--critical); }
+
+/* lower grid */
+.grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+.grid2 + .grid2 { margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; padding: 4px 8px 6px 0; border-bottom: 2px solid var(--line-soft); }
+td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+td.num, th.num { text-align: right; padding-right: 0; }
+.scroll { max-height: 380px; overflow: auto; }
+.empty-note { color: var(--text-muted); padding: 10px 0; }
+
+.ladder { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 10px; align-items: center; font-size: 12px; }
+.ladder .track { height: 12px; background: var(--surface-2); }
+.ladder .track i { display: block; height: 100%; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+svg text { font-family: var(--mono); fill: var(--text-muted); font-size: 10px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-size: 11px; color: var(--text-secondary); letter-spacing: .1em; text-transform: uppercase; }
+
+.drills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 0 28px; }
+.drills li { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.drills .meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.drills .detail { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+#tip {
+  position: fixed; z-index: 50; pointer-events: none; display: none; max-width: 300px; white-space: pre-line;
+  background: var(--page); border: 2px solid var(--line); padding: 7px 9px; font-size: 11px; line-height: 1.45;
+}
+
+dialog { background: var(--surface-1); color: var(--text-primary); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--accent); padding: 18px; width: min(820px, 94vw); max-height: 86vh; font: inherit; }
+dialog::backdrop { background: rgba(0, 0, 0, .72); }
+dialog .dhead { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; }
+dialog h3 { margin: 0; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; }
+dialog button.x { font: inherit; background: none; color: var(--text-primary); border: 2px solid var(--line); cursor: pointer; padding: 2px 9px; }
+dialog button.x:hover { border-color: var(--accent); }
+tr.todo td { color: var(--text-muted); }
+
+footer { margin-top: 40px; color: var(--text-muted); font-size: 11px; border-top: 2px solid var(--line-soft); padding-top: 12px; }
+code { background: var(--surface-2); padding: 1px 5px; }
+
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .banner { grid-template-columns: 1fr; }
+  .banner .hero, .boss { justify-self: start; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><b>&gt;_</b> PATTERN QUEST</div>
+    <div class="muted caps" id="stamp" style="font-size:11px"></div>
+  </header>
+
+  <section class="panel banner" id="banner"></section>
+  <section class="tiles" id="tiles"></section>
+
+  <h2>World map <span>//</span> zones</h2>
+  <section class="zones" id="zones"></section>
+
+  <h2>Review board <span>//</span> spaced repetition</h2>
+  <section class="grid2">
+    <div class="panel"><h3 id="queue-title">Review queue</h3><div class="scroll" id="queue"></div></div>
+    <div class="panel"><h3>Stage ladder</h3><div id="ladder"></div></div>
+  </section>
+
+  <h2>Run log <span>//</span> time and activity</h2>
+  <section class="grid2">
+    <div class="panel"><h3>Solve time vs target</h3><div id="times"></div></div>
+    <div class="panel"><h3>Solves per day</h3><div id="activity"></div></div>
+  </section>
+
+  <h2>Side quests <span>//</span> open gap drills</h2>
+  <section class="panel"><ul class="drills" id="drills"></ul></section>
+
+  <footer id="footer"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<dialog id="zone-dialog" aria-labelledby="zone-dialog-title"></dialog>
+
+<script>
+const D = {"generated": "2026-11-12 18:26", "sheet": {"id": "hellointerview", "title": "HelloInterview — Code"}, "intervals": {"1": 1, "2": 3, "3": 10, "4": 21, "5": 45, "6": 90}, "zones": [{"name": "Two Pointers", "tag": "two-pointer", "quests": [{"name": "Container With Most Water", "diff": "Medium", "link": "https://leetcode.com/problems/container-with-most-water/", "done": true, "file": "container-with-most-water-solved.md"}, {"name": "Two Sum (Sorted Array)", "diff": "Medium", "link": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/", "done": false}, {"name": "3-Sum", "diff": "Medium", "link": "https://leetcode.com/problems/3sum/", "done": true, "file": "3sum-solved.md"}, {"name": "Triangle Numbers", "diff": "Medium", "link": "https://leetcode.com/problems/valid-triangle-number/", "done": true, "file": "valid-triangle-number-solved.md"}, {"name": "Move Zeroes", "diff": "Easy", "link": "https://leetcode.com/problems/move-zeroes/", "done": false}, {"name": "Sort Colors", "diff": "Medium", "link": "https://leetcode.com/problems/sort-colors/", "done": false}, {"name": "Trapping Rain Water", "diff": "Hard", "link": "https://leetcode.com/problems/trapping-rain-water/", "done": false}]}, {"name": "Sliding Window", "tag": "sliding-window", "quests": [{"name": "Maximum Sum of Subarrays of Size K", "diff": "Easy", "link": "https://www.hellointerview.com/learn/code", "done": false}, {"name": "Max Points You Can Obtain From Cards", "diff": "Medium", "link": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/", "done": true, "file": "maximum-points-cards-solved.md"}, {"name": "Max Sum of Distinct Subarrays Length k", "diff": "Medium", "link": "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/", "done": true, "file": "maximum-sum-distinct-subarrays-length-k-solved.md"}, {"name": "Longest Substring Without Repeating Characters", "diff": "Medium", "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/", "done": true, "file": "longest-substring-without-repeating-characters-solved.md"}, {"name": "Longest Repeating Character Replacement", "diff": "Medium", "link": "https://leetcode.com/problems/longest-repeating-character-replacement/", "done": true, "file": "longest-repeating-character-replacement-solved.md"}]}, {"name": "Intervals", "tag": "intervals", "quests": [{"name": "Can Attend Meetings", "diff": "Easy", "link": "https://leetcode.com/problems/meeting-rooms/", "done": true, "file": "can-attend-meetings-solved.md"}, {"name": "Insert Interval", "diff": "Medium", "link": "https://leetcode.com/problems/insert-interval/", "done": true, "file": "insert-interval-solved.md"}, {"name": "Non-Overlapping Intervals", "diff": "Medium", "link": "https://leetcode.com/problems/non-overlapping-intervals/", "done": true, "file": "non-overlapping-intervals-solved.md"}, {"name": "Merge Intervals", "diff": "Medium", "link": "https://leetcode.com/problems/merge-intervals/", "done": false}, {"name": "Employee Free Time", "diff": "Hard", "link": "https://leetcode.com/problems/employee-free-time/", "done": false}]}, {"name": "Stack", "tag": "stack / monotonic-stack", "quests": [{"name": "Valid Parentheses", "diff": "Easy", "link": "https://leetcode.com/problems/valid-parentheses/", "done": false}, {"name": "Decode String", "diff": "Medium", "link": "https://leetcode.com/problems/decode-string/", "done": false}, {"name": "Longest Valid Parentheses", "diff": "Hard", "link": "https://leetcode.com/problems/longest-valid-parentheses/", "done": false}, {"name": "Daily Temperatures", "diff": "Medium", "link": "https://leetcode.com/problems/daily-temperatures/", "done": true, "file": "daily-temperatures-solved.md"}, {"name": "Largest Rectangle in Histogram", "diff": "Hard", "link": "https://leetcode.com/problems/largest-rectangle-in-histogram/", "done": false}]}, {"name": "Linked List", "tag": "linked-list", "quests": [{"name": "Linked List Cycle", "diff": "Easy", "link": "https://leetcode.com/problems/linked-list-cycle/", "done": true, "file": "linked-list-cycle-solved.md"}, {"name": "Palindrome Linked List", "diff": "Easy", "link": "https://leetcode.com/problems/palindrome-linked-list/", "done": true, "file": "palindrome-linked-list-solved.md"}, {"name": "Remove Nth Node From End of List", "diff": "Medium", "link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/", "done": false}, {"name": "Reorder List", "diff": "Medium", "link": "https://leetcode.com/problems/reorder-list/", "done": false}, {"name": "Swap Nodes in Pairs", "diff": "Medium", "link": "https://leetcode.com/problems/swap-nodes-in-pairs/", "done": false}]}, {"name": "Binary Search", "tag": "binary-search", "quests": [{"name": "Apple Harvest / Koko Eating Bananas", "diff": "Medium", "link": "https://leetcode.com/problems/koko-eating-bananas/", "done": true, "file": "apple-harvest-solved.md"}, {"name": "Search in Rotated Sorted Array", "diff": "Medium", "link": "https://leetcode.com/problems/search-in-rotated-sorted-array/", "done": true, "file": "search-in-rotated-sorted-array-solved.md"}]}, {"name": "Heap", "tag": "heap", "quests": [{"name": "Kth Largest Element in an Array", "diff": "Medium", "link": "https://leetcode.com/problems/kth-largest-element-in-an-array/", "done": false}, {"name": "K Closest Points to Origin", "diff": "Medium", "link": "https://leetcode.com/problems/k-closest-points-to-origin/", "done": true, "file": "k-closest-points-to-origin-solved.md"}, {"name": "Find K Closest Elements", "diff": "Medium", "link": "https://leetcode.com/problems/find-k-closest-elements/", "done": false}, {"name": "Merge K Sorted Lists", "diff": "Hard", "link": "https://leetcode.com/problems/merge-k-sorted-lists/", "done": false}]}, {"name": "Depth-First Search", "tag": "dfs / tree / graph", "quests": [{"name": "Maximum Depth of Binary Tree", "diff": "Easy", "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/", "done": false}, {"name": "Path Sum", "diff": "Easy", "link": "https://leetcode.com/problems/path-sum/", "done": false}, {"name": "Validate Binary Search Tree", "diff": "Medium", "link": "https://leetcode.com/problems/validate-binary-search-tree/", "done": true, "file": "validate-bst-solved.md"}, {"name": "Calculate Tilt", "diff": "Easy", "link": "https://leetcode.com/problems/binary-tree-tilt/", "done": true, "file": "calculate-tilt-solved.md"}, {"name": "Diameter of a Binary Tree", "diff": "Easy", "link": "https://leetcode.com/problems/diameter-of-binary-tree/", "done": true, "file": "diameter-of-binary-tree-solved.md"}, {"name": "Path Sum II", "diff": "Medium", "link": "https://leetcode.com/problems/path-sum-ii/", "done": true, "file": "path-sum-ii-solved.md"}, {"name": "Longest Univalue Path", "diff": "Medium", "link": "https://leetcode.com/problems/longest-univalue-path/", "done": false}, {"name": "Copy Graph (Clone Graph)", "diff": "Easy", "link": "https://leetcode.com/problems/clone-graph/", "done": false}, {"name": "Graph Valid Tree", "diff": "Medium", "link": "https://leetcode.com/problems/graph-valid-tree/", "done": true, "file": "graph-valid-tree-solved.md"}, {"name": "Flood Fill", "diff": "Easy", "link": "https://leetcode.com/problems/flood-fill/", "done": false}, {"name": "Number of Islands", "diff": "Medium", "link": "https://leetcode.com/problems/number-of-islands/", "done": false}, {"name": "Surrounded Regions", "diff": "Medium", "link": "https://leetcode.com/problems/surrounded-regions/", "done": false}, {"name": "Pacific Atlantic Water Flow", "diff": "Medium", "link": "https://leetcode.com/problems/pacific-atlantic-water-flow/", "done": false}]}, {"name": "Breadth-First Search", "tag": "bfs", "quests": [{"name": "Level Order Sum", "diff": "Easy", "link": "https://www.hellointerview.com/learn/code", "done": false}, {"name": "Rightmost Node (Right Side View)", "diff": "Medium", "link": "https://leetcode.com/problems/binary-tree-right-side-view/", "done": false}, {"name": "Zigzag Level Order", "diff": "Medium", "link": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/", "done": false}, {"name": "Maximum Width of Binary Tree", "diff": "Medium", "link": "https://leetcode.com/problems/maximum-width-of-binary-tree/", "done": true, "file": "maximum-width-of-binary-tree-solved.md"}, {"name": "Minimum Knight Moves", "diff": "Medium", "link": "https://leetcode.com/problems/minimum-knight-moves/", "done": true, "file": "minimum-knight-moves-solved.md"}, {"name": "Rotting Oranges", "diff": "Medium", "link": "https://leetcode.com/problems/rotting-oranges/", "done": false}, {"name": "01-Matrix", "diff": "Medium", "link": "https://leetcode.com/problems/01-matrix/", "done": false}, {"name": "Bus Routes", "diff": "Hard", "link": "https://leetcode.com/problems/bus-routes/", "done": false}]}, {"name": "Backtracking", "tag": "backtracking", "quests": [{"name": "Word Search", "diff": "Medium", "link": "https://leetcode.com/problems/word-search/", "done": true, "file": "word-search-solved.md"}, {"name": "Subsets", "diff": "Medium", "link": "https://leetcode.com/problems/subsets/", "done": true, "file": "subsets-solved.md"}, {"name": "Generate Parentheses", "diff": "Medium", "link": "https://leetcode.com/problems/generate-parentheses/", "done": true, "file": "generate-parentheses-solved.md"}, {"name": "Combination Sum", "diff": "Medium", "link": "https://leetcode.com/problems/combination-sum/", "done": false}]}, {"name": "Graphs", "tag": "graph", "quests": [{"name": "Course Schedule", "diff": "Medium", "link": "https://leetcode.com/problems/course-schedule/", "done": true, "file": "course-schedule-solved.md"}, {"name": "Course Schedule II", "diff": "Medium", "link": "https://leetcode.com/problems/course-schedule-ii/", "done": false}]}, {"name": "Dynamic Programming", "tag": "dp-1d / dp-2d", "quests": [{"name": "Counting Bits", "diff": "Easy", "link": "https://leetcode.com/problems/counting-bits/", "done": false}, {"name": "Decode Ways", "diff": "Medium", "link": "https://leetcode.com/problems/decode-ways/", "done": true, "file": "decode-ways-solved.md"}, {"name": "Unique Paths", "diff": "Medium", "link": "https://leetcode.com/problems/unique-paths/", "done": true, "file": "unique-paths-solved.md"}, {"name": "Maximal Square", "diff": "Medium", "link": "https://leetcode.com/problems/maximal-square/", "done": true, "file": "maximal-square-solved.md"}, {"name": "Longest Increasing Subsequence", "diff": "Medium", "link": "https://leetcode.com/problems/longest-increasing-subsequence/", "done": true, "file": "longest-increasing-subsequence-solved.md"}, {"name": "Word Break", "diff": "Medium", "link": "https://leetcode.com/problems/word-break/", "done": true, "file": "word-break-solved.md"}, {"name": "Maximum Profit in Job Scheduling", "diff": "Medium", "link": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/", "done": true, "file": "maximum-profit-in-job-scheduling-solved.md"}]}, {"name": "Greedy Algorithms", "tag": "greedy", "quests": [{"name": "Best Time to Buy and Sell Stock", "diff": "Easy", "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", "done": true, "file": "best-time-to-buy-and-sell-stock-solved.md"}, {"name": "Gas Station", "diff": "Medium", "link": "https://leetcode.com/problems/gas-station/", "done": false}, {"name": "Jump Game", "diff": "Medium", "link": "https://leetcode.com/problems/jump-game/", "done": false}]}, {"name": "Trie", "tag": "trie", "quests": [{"name": "Implement Trie Methods", "diff": "Medium", "link": "https://leetcode.com/problems/implement-trie-prefix-tree/", "done": false}, {"name": "Prefix Matching", "diff": "Medium", "link": "https://www.hellointerview.com/learn/code", "done": false}]}, {"name": "Prefix Sum", "tag": "prefix-sum", "quests": [{"name": "Count Vowels in Substrings", "diff": "Medium", "link": "https://www.hellointerview.com/learn/code", "done": false}, {"name": "Subarray Sum Equals K", "diff": "Medium", "link": "https://leetcode.com/problems/subarray-sum-equals-k/", "done": false}]}, {"name": "Matrices", "tag": "matrix", "quests": [{"name": "Spiral Matrix", "diff": "Medium", "link": "https://leetcode.com/problems/spiral-matrix/", "done": false}, {"name": "Rotate Image", "diff": "Medium", "link": "https://leetcode.com/problems/rotate-image/", "done": false}, {"name": "Set Matrix Zeroes", "diff": "Medium", "link": "https://leetcode.com/problems/set-matrix-zeroes/", "done": false}]}], "cards": {"container-with-most-water-solved.md": {"problem": "Container With Most Water", "tag": "two-pointer", "root": "two-pointer", "stage": 5, "review": "2026-12-12", "rating": "Strong", "count": 5, "graduated": false, "diff": "Medium", "solved": "2026-07-25", "links": ["https://leetcode.com/problems/container-with-most-water/"], "hasCard": true}, "3sum-solved.md": {"problem": "3-Sum", "tag": "two-pointer", "root": "two-pointer", "stage": 5, "review": "2026-11-13", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-07-25", "links": ["https://leetcode.com/problems/3sum/"], "hasCard": true}, "maximum-points-cards-solved.md": {"problem": "Maximum Points You Can Obtain from Cards", "tag": "sliding-window", "root": "sliding-window", "stage": 4, "review": "2026-11-13", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-08-02", "links": ["https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/"], "hasCard": true}, "maximum-sum-distinct-subarrays-length-k-solved.md": {"problem": "Maximum Sum of Distinct Subarrays With Length K", "tag": "sliding-window", "root": "sliding-window", "stage": 4, "review": "2026-11-24", "rating": "Okay", "count": 3, "graduated": false, "diff": "Medium", "solved": "2026-08-02", "links": ["https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/"], "hasCard": true}, "can-attend-meetings-solved.md": {"problem": "Can Attend Meetings", "tag": "intervals", "root": "intervals", "stage": 5, "review": "2026-12-04", "rating": "Strong", "count": 2, "graduated": false, "diff": "Easy", "solved": "2026-08-04", "links": ["https://leetcode.com/problems/meeting-rooms/"], "hasCard": true}, "insert-interval-solved.md": {"problem": "Insert Interval", "tag": "intervals", "root": "intervals", "stage": 5, "review": "2026-12-05", "rating": "Strong", "count": 3, "graduated": false, "diff": "Medium", "solved": "2026-08-04", "links": ["https://leetcode.com/problems/insert-interval/"], "hasCard": true}, "daily-temperatures-solved.md": {"problem": "Daily Temperatures", "tag": "monotonic-stack", "root": "monotonic-stack", "stage": 5, "review": "2026-12-04", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-08-11", "links": ["https://leetcode.com/problems/daily-temperatures/"], "hasCard": true}, "linked-list-cycle-solved.md": {"problem": "Linked List Cycle", "tag": "two-pointer / fast-slow", "root": "two-pointer", "stage": 5, "review": "2026-12-11", "rating": "Strong", "count": 3, "graduated": false, "diff": "Easy", "solved": "2026-08-11", "links": ["https://leetcode.com/problems/linked-list-cycle/"], "hasCard": true}, "apple-harvest-solved.md": {"problem": "Apple Harvest (Koko Eating Bananas)", "tag": "binary-search / search-on-answer", "root": "binary-search", "stage": 5, "review": "2026-12-04", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-08-14", "links": ["https://leetcode.com/problems/koko-eating-bananas/"], "hasCard": true}, "k-closest-points-to-origin-solved.md": {"problem": "K Closest Points to Origin", "tag": "heap", "root": "heap", "stage": 5, "review": "2026-12-05", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-08-20", "links": ["https://leetcode.com/problems/k-closest-points-to-origin/"], "hasCard": true}, "validate-bst-solved.md": {"problem": "Validate Binary Search Tree", "tag": "tree-dfs / bst-bounds", "root": "tree-dfs", "stage": 4, "review": "2026-11-13", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-12", "links": ["https://leetcode.com/problems/validate-binary-search-tree/"], "hasCard": true}, "calculate-tilt-solved.md": {"problem": "Calculate Tilt", "tag": "tree-dfs / post-order-global", "root": "tree-dfs", "stage": 4, "review": "2026-11-14", "rating": "Strong", "count": 2, "graduated": false, "diff": "Easy", "solved": "2026-10-13", "links": ["https://www.hellointerview.com/learn/code/depth-first-search/calculate-tilt", "https://leetcode.com/problems/binary-tree-tilt/"], "hasCard": true}, "longest-substring-without-repeating-characters-solved.md": {"problem": "Longest Substring Without Repeating Characters", "tag": "sliding-window / variable-window", "root": "sliding-window", "stage": 4, "review": "2026-11-26", "rating": "Strong", "count": 4, "graduated": false, "diff": "Medium", "solved": "2026-10-14", "links": ["https://leetcode.com/problems/longest-substring-without-repeating-characters/"], "hasCard": true}, "diameter-of-binary-tree-solved.md": {"problem": "Diameter of Binary Tree", "tag": "tree-dfs / post-order-global", "root": "tree-dfs", "stage": 4, "review": "2026-11-25", "rating": "Strong", "count": 4, "graduated": false, "diff": "Easy", "solved": "2026-10-14", "links": ["https://leetcode.com/problems/diameter-of-binary-tree/", "https://www.hellointerview.com/learn/code/depth-first-search/diameter-of-a-binary-tree"], "hasCard": true}, "graph-valid-tree-solved.md": {"problem": "Graph Valid Tree", "tag": "graph-dfs / cycle-undirected", "root": "graph-dfs", "stage": 4, "review": "2026-11-25", "rating": "Strong", "count": 3, "graduated": false, "diff": "Medium", "solved": "2026-10-15", "links": ["https://leetcode.com/problems/graph-valid-tree/", "https://www.hellointerview.com/learn/code/depth-first-search/graph-valid-tree"], "hasCard": true}, "maximum-width-of-binary-tree-solved.md": {"problem": "Maximum Width of Binary Tree", "tag": "bfs / level-order-index", "root": "bfs", "stage": 4, "review": "2026-11-14", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-16", "links": ["https://leetcode.com/problems/maximum-width-of-binary-tree/", "https://www.hellointerview.com/learn/code/breadth-first-search/maximum-width-of-binary-tree"], "hasCard": true}, "minimum-knight-moves-solved.md": {"problem": "Minimum Knight Moves", "tag": "bfs / shortest-path-implicit-graph", "root": "bfs", "stage": 4, "review": "2026-11-26", "rating": "Strong", "count": 4, "graduated": false, "diff": "Medium", "solved": "2026-10-16", "links": ["https://leetcode.com/problems/minimum-knight-moves/", "https://www.hellointerview.com/learn/code/breadth-first-search/minimum-knight-moves"], "hasCard": true}, "path-sum-ii-solved.md": {"problem": "Path Sum II", "tag": "tree-dfs / backtracking-path", "root": "tree-dfs", "stage": 4, "review": "2026-11-24", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-17", "links": ["https://leetcode.com/problems/path-sum-ii/"], "hasCard": true}, "subsets-solved.md": {"problem": "Subsets", "tag": "backtracking / subsets-take-skip", "root": "backtracking", "stage": 3, "review": "2026-11-07", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-18", "links": ["https://leetcode.com/problems/subsets/", "https://www.hellointerview.com/learn/code/backtracking/subsets"], "hasCard": true}, "course-schedule-solved.md": {"problem": "Course Schedule", "tag": "graph-bfs / topological-sort-kahn", "root": "graph-bfs", "stage": 3, "review": "2026-11-19", "rating": "Okay", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-18", "links": ["https://leetcode.com/problems/course-schedule/"], "hasCard": true}, "palindrome-linked-list-solved.md": {"problem": "Palindrome Linked List", "tag": "linked-list / reverse-half", "root": "linked-list", "stage": 4, "review": "2026-11-25", "rating": "Strong", "count": 2, "graduated": false, "diff": "Easy", "solved": "2026-10-19", "links": ["https://leetcode.com/problems/palindrome-linked-list/"], "hasCard": true}, "word-search-solved.md": {"problem": "Word Search", "tag": "backtracking / grid-search", "root": "backtracking", "stage": 2, "review": "2026-11-13", "rating": "Strong", "count": 3, "graduated": false, "diff": "Medium", "solved": "2026-10-21", "links": ["https://leetcode.com/problems/word-search/"], "hasCard": true}, "decode-ways-solved.md": {"problem": "Decode Ways", "tag": "dp-1d / count-ways-last-piece", "root": "dp-1d", "stage": 3, "review": "2026-11-14", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-22", "links": ["https://leetcode.com/problems/decode-ways/"], "hasCard": true}, "unique-paths-solved.md": {"problem": "Unique Paths", "tag": "dp-2d / grid-paths-count", "root": "dp-2d", "stage": 3, "review": "2026-11-05", "rating": "Strong", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-10-22", "links": ["https://leetcode.com/problems/unique-paths/", "https://www.hellointerview.com/learn/code/dynamic-programming/unique-paths"], "hasCard": true}, "valid-triangle-number-solved.md": {"problem": "Valid Triangle Number", "tag": "two-pointer / fix-largest-count-pairs", "root": "two-pointer", "stage": 3, "review": "2026-11-14", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-23", "links": ["https://leetcode.com/problems/valid-triangle-number/"], "hasCard": true}, "search-in-rotated-sorted-array-solved.md": {"problem": "Search in Rotated Sorted Array", "tag": "binary-search / rotated-array", "root": "binary-search", "stage": 3, "review": "2026-11-05", "rating": "Strong", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-10-23", "links": ["https://leetcode.com/problems/search-in-rotated-sorted-array/", "https://www.hellointerview.com/learn/code/binary-search/search-in-rotated-sorted-array"], "hasCard": true}, "network-delay-time-solved.md": {"problem": "Network Delay Time", "tag": "dijkstra / broadcast-time-max-dist", "root": "dijkstra", "stage": 3, "review": "2026-11-07", "rating": "Strong", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-10-24", "links": ["https://leetcode.com/problems/network-delay-time/", "https://www.hellointerview.com/learn/code/graphs/network-delay-time"], "hasCard": true}, "cheapest-flights-within-k-stops-solved.md": {"problem": "Cheapest Flights Within K Stops", "tag": "dijkstra / k-stops-bfs-levels", "root": "dijkstra", "stage": 2, "review": "2026-11-12", "rating": "Strong", "count": 3, "graduated": false, "diff": "Medium", "solved": "2026-10-27", "links": ["https://leetcode.com/problems/cheapest-flights-within-k-stops/", "https://www.hellointerview.com/learn/code/graphs/cheapest-flights-k-stops"], "hasCard": true}, "maximal-square-solved.md": {"problem": "Maximal Square", "tag": "dp-2d / largest-square-bottom-right", "root": "dp-2d", "stage": 3, "review": "2026-11-11", "rating": "Strong", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-10-28", "links": ["https://leetcode.com/problems/maximal-square/", "https://www.hellointerview.com/learn/code/dynamic-programming/maximal-square"], "hasCard": true}, "longest-increasing-subsequence-solved.md": {"problem": "Longest Increasing Subsequence", "tag": "dp-2d / take-skip-prev-index", "root": "dp-2d", "stage": 3, "review": "2026-11-11", "rating": "Strong", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-10-29", "links": ["https://leetcode.com/problems/longest-increasing-subsequence/", "https://www.hellointerview.com/learn/code/dynamic-programming/longest-increasing-subsequence"], "hasCard": true}, "generate-parentheses-solved.md": {"problem": "Generate Parentheses", "tag": "backtracking / constraint-pruned-build", "root": "backtracking", "stage": 2, "review": "2026-11-13", "rating": "Strong", "count": 2, "graduated": false, "diff": "Medium", "solved": "2026-10-29", "links": ["https://leetcode.com/problems/generate-parentheses/"], "hasCard": true}, "word-break-solved.md": {"problem": "Word Break", "tag": "dp-1d / partition-dict-existence", "root": "dp-1d", "stage": 2, "review": "2026-11-09", "rating": "Okay", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-11-02", "links": ["https://leetcode.com/problems/word-break/", "https://www.hellointerview.com/learn/code/dynamic-programming/word-break"], "hasCard": true}, "split-array-largest-sum-solved.md": {"problem": "Split Array Largest Sum", "tag": "binary-search / search-on-answer-greedy-pack", "root": "binary-search", "stage": 3, "review": "2026-11-11", "rating": "Strong", "count": 1, "graduated": false, "diff": "Hard", "solved": "2026-11-02", "links": ["https://leetcode.com/problems/split-array-largest-sum/", "https://www.hellointerview.com/learn/code/binary-search/split-array-largest-sum"], "hasCard": true}, "path-with-minimum-effort-solved.md": {"problem": "Path With Minimum Effort", "tag": "dijkstra / bottleneck-max-edge", "root": "dijkstra", "stage": 2, "review": "2026-11-07", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-04", "links": ["https://leetcode.com/problems/path-with-minimum-effort/", "https://www.hellointerview.com/learn/code/graphs/path-minimum-effort"], "hasCard": true}, "best-time-to-buy-and-sell-stock-solved.md": {"problem": "Best Time to Buy and Sell Stock", "tag": "greedy / running-min", "root": "greedy", "stage": 2, "review": "2026-11-07", "rating": "", "count": 0, "graduated": false, "diff": "Easy", "solved": "2026-11-04", "links": ["https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"], "hasCard": true}, "maximum-profit-in-job-scheduling-solved.md": {"problem": "Maximum Profit in Job Scheduling", "tag": "dp-2d / take-skip-prev-index-sorted-intervals", "root": "dp-2d", "stage": 1, "review": "2026-11-12", "rating": "Okay", "count": 1, "graduated": false, "diff": "Medium", "solved": "2026-11-05", "links": ["https://leetcode.com/problems/maximum-profit-in-job-scheduling/", "https://www.hellointerview.com/learn/code/dynamic-programming/maximum-profit-in-job-scheduling"], "hasCard": true}, "subset-sum-equals-target-solved.md": {"problem": "Subset Sum Equals Target", "tag": "dp-2d / subset-sum-take-skip-target", "root": "dp-2d", "stage": 2, "review": "2026-11-08", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-05", "links": ["https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1"], "hasCard": true}, "longest-common-subsequence-solved.md": {"problem": "Longest Common Subsequence", "tag": "dp-2d / two-string-match-skip-lcs", "root": "dp-2d", "stage": 2, "review": "2026-11-10", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-07", "links": ["https://takeuforward.org/practice/dsa/longest-common-subsequence", "https://leetcode.com/problems/longest-common-subsequence/"], "hasCard": true}, "longest-repeating-character-replacement-solved.md": {"problem": "Longest Repeating Character Replacement", "tag": "sliding-window / non-shrinking-window-max-freq", "root": "sliding-window", "stage": 2, "review": "2026-11-11", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-08", "links": ["https://leetcode.com/problems/longest-repeating-character-replacement/", "https://www.hellointerview.com/learn/code/sliding-window/longest-repeating-character-replacement"], "hasCard": true}, "count-subsets-with-sum-k-solved.md": {"problem": "Count Subsets with Sum K", "tag": "dp-2d / count-subsets-take-skip-target", "root": "dp-2d", "stage": 2, "review": "2026-11-14", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-11", "links": ["https://takeuforward.org/practice/dsa/count-subsets-with-sum-k"], "hasCard": true}, "non-overlapping-intervals-solved.md": {"problem": "Non-Overlapping Intervals", "tag": "intervals / greedy-sort-by-end", "root": "intervals", "stage": 1, "review": "2026-11-13", "rating": "", "count": 0, "graduated": false, "diff": "Medium", "solved": "2026-11-12", "links": ["https://leetcode.com/problems/non-overlapping-intervals/"], "hasCard": true}}, "bonus": ["network-delay-time-solved.md", "cheapest-flights-within-k-stops-solved.md", "split-array-largest-sum-solved.md", "path-with-minimum-effort-solved.md", "subset-sum-equals-target-solved.md", "longest-common-subsequence-solved.md", "count-subsets-with-sum-k-solved.md"], "times": [{"date": "2026-07-25", "problem": "Container With Most Water", "diff": "Medium", "target": 30, "actual": 16, "note": ""}, {"date": "2026-07-25", "problem": "3-Sum", "diff": "Medium", "target": 30, "actual": 25, "note": ""}, {"date": "2026-08-02", "problem": "Maximum Points You Can Obtain from Cards", "diff": "Medium", "target": 30, "actual": 21, "note": ""}, {"date": "2026-08-02", "problem": "Maximum Sum of Distinct Subarrays With Length K", "diff": "Medium", "target": 30, "actual": 37, "note": ""}, {"date": "2026-08-04", "problem": "Can Attend Meetings", "diff": "Easy", "target": 15, "actual": 8, "note": ""}, {"date": "2026-08-04", "problem": "Insert Interval", "diff": "Medium", "target": 30, "actual": 42, "note": ""}, {"date": "2026-08-11", "problem": "Daily Temperatures", "diff": "Medium", "target": 30, "actual": 5, "note": ""}, {"date": "2026-08-11", "problem": "Linked List Cycle", "diff": "Easy", "target": 15, "actual": 9, "note": ""}, {"date": "2026-08-14", "problem": "Apple Harvest (Koko Eating Bananas)", "diff": "Medium", "target": 30, "actual": 13, "note": ""}, {"date": "2026-08-20", "problem": "K Closest Points to Origin", "diff": "Medium", "target": 30, "actual": 20, "note": ""}, {"date": "2026-10-12", "problem": "Validate Binary Search Tree", "diff": "Medium", "target": 30, "actual": 19, "note": ""}, {"date": "2026-10-13", "problem": "Calculate Tilt", "diff": "Easy", "target": 15, "actual": 18, "note": ""}, {"date": "2026-10-14", "problem": "Longest Substring Without Repeating Characters", "diff": "Medium", "target": 30, "actual": 15, "note": "self-reported; wall-clock 42, power cut"}, {"date": "2026-10-14", "problem": "Diameter of Binary Tree", "diff": "Easy", "target": 15, "actual": 20, "note": "self-reported, debrief excluded; wall-clock 28"}, {"date": "2026-10-15", "problem": "Graph Valid Tree", "diff": "Medium", "target": 30, "actual": 52, "note": "wall-clock"}, {"date": "2026-10-16", "problem": "Maximum Width of Binary Tree", "diff": "Medium", "target": 30, "actual": 47, "note": "wall-clock"}, {"date": "2026-10-16", "problem": "Minimum Knight Moves", "diff": "Medium", "target": 30, "actual": 34, "note": "wall-clock"}, {"date": "2026-10-17", "problem": "Path Sum II", "diff": "Medium", "target": 30, "actual": 25, "note": "self-reported; wall-clock 38"}, {"date": "2026-10-18", "problem": "Subsets", "diff": "Medium", "target": 30, "actual": 20, "note": "self-reported; wall-clock 49"}, {"date": "2026-10-18", "problem": "Course Schedule", "diff": "Medium", "target": 30, "actual": 16, "note": "wall-clock"}, {"date": "2026-10-19", "problem": "Palindrome Linked List", "diff": "Easy", "target": 15, "actual": 24, "note": "wall-clock"}, {"date": "2026-10-21", "problem": "Word Search", "diff": "Medium", "target": 30, "actual": 47, "note": "wall-clock"}, {"date": "2026-10-22", "problem": "Decode Ways", "diff": "Medium", "target": 30, "actual": 55, "note": "wall-clock"}, {"date": "2026-10-22", "problem": "Unique Paths", "diff": "Medium", "target": 30, "actual": 14, "note": "wall-clock"}, {"date": "2026-10-23", "problem": "Valid Triangle Number", "diff": "Medium", "target": 30, "actual": 60, "note": "self-reported; wall-clock 112"}, {"date": "2026-10-23", "problem": "Search in Rotated Sorted Array", "diff": "Medium", "target": 30, "actual": 17, "note": "wall-clock"}, {"date": "2026-10-24", "problem": "Network Delay Time", "diff": "Medium", "target": 30, "actual": 34, "note": "wall-clock"}, {"date": "2026-10-27", "problem": "Cheapest Flights Within K Stops", "diff": "Medium", "target": 30, "actual": 62, "note": "wall-clock"}, {"date": "2026-10-28", "problem": "Cheapest Flights Within K Stops (re-solve, review #1)", "diff": "Medium", "target": 30, "actual": 45, "note": "wall-clock, incl. pause"}, {"date": "2026-10-28", "problem": "Maximal Square", "diff": "Medium", "target": 30, "actual": 40, "note": "focus; wall-clock 116 incl. breaks"}, {"date": "2026-10-29", "problem": "Longest Increasing Subsequence", "diff": "Medium", "target": 30, "actual": 40, "note": "focus; wall-clock unusable, idle overnight"}, {"date": "2026-10-29", "problem": "Generate Parentheses", "diff": "Medium", "target": 30, "actual": 30, "note": "wall-clock"}, {"date": "2026-11-02", "problem": "Word Break", "diff": "Medium", "target": 30, "actual": 24, "note": "wall-clock"}, {"date": "2026-11-02", "problem": "Split Array Largest Sum", "diff": "Hard", "target": 45, "actual": 19, "note": "wall-clock"}, {"date": "2026-11-04", "problem": "Path With Minimum Effort", "diff": "Medium", "target": 30, "actual": 33, "note": "wall-clock"}, {"date": "2026-11-04", "problem": "Best Time to Buy and Sell Stock", "diff": "Easy", "target": 15, "actual": 15, "note": "focus; wall-clock 166 idle"}, {"date": "2026-11-05", "problem": "Maximum Profit in Job Scheduling", "diff": "Medium", "target": 30, "actual": 27, "note": "wall-clock"}, {"date": "2026-11-05", "problem": "Subset Sum Equals Target", "diff": "Medium", "target": 30, "actual": 30, "note": "user-stated; wall-clock 107 idle"}, {"date": "2026-11-07", "problem": "Longest Common Subsequence", "diff": "Medium", "target": 30, "actual": 30, "note": "wall-clock"}, {"date": "2026-11-08", "problem": "Longest Repeating Character Replacement", "diff": "Medium", "target": 30, "actual": 33, "note": "wall-clock"}, {"date": "2026-11-11", "problem": "Count Subsets with Sum K", "diff": "Medium", "target": 30, "actual": 36, "note": "wall-clock"}, {"date": "2026-11-12", "problem": "Non-Overlapping Intervals", "diff": "Medium", "target": 30, "actual": 38, "note": "wall-clock"}], "drills": [{"pattern": "two-pointer", "type": "Conceptual", "name": "Two Sum II - Input Array Is Sorted", "link": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/", "detail": "opposite-ends two-pointer driven by a target sum, not area", "open": true, "status": "Open", "added": "2026-07-25", "solvedOn": ""}, {"pattern": "intervals", "type": "Conceptual", "name": "Non-Overlapping Intervals", "link": "https://leetcode.com/problems/non-overlapping-intervals/", "detail": "greedy MIN REMOVALS to eliminate overlaps (sort by end time), vs today's merge-in-place", "open": true, "status": "Open", "added": "2026-08-04", "solvedOn": "2026-11-12"}, {"pattern": "monotonic-stack", "type": "Conceptual", "name": "Next Greater Element II", "link": "https://leetcode.com/problems/next-greater-element-ii/", "detail": "CIRCULAR array (iterate 2n, push only in first pass) and map result by VALUE, vs today's linear scan storing a DISTANCE", "open": true, "status": "Open", "added": "2026-08-11", "solvedOn": ""}, {"pattern": "binary-search", "type": "Conceptual", "name": "Capacity To Ship Packages Within D Days", "link": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/", "detail": "same search-on-answer reduction, but the predicate GREEDILY PACKS a running sum (contiguity constraint), and low = max(weights) not 1", "open": true, "status": "Open", "added": "2026-08-14", "solvedOn": ""}, {"pattern": "heap", "type": "Conceptual", "name": "Kth Largest Element in an Array", "link": "https://leetcode.com/problems/kth-largest-element-in-an-array/", "detail": "same size-K heap, but keep K LARGEST (min-heap, evict smallest) and return the heap top, vs today's max-heap keeping K smallest pairs", "open": true, "status": "Open", "added": "2026-08-20", "solvedOn": ""}, {"pattern": "tree-dfs", "type": "Conceptual", "name": "Maximum Depth of Binary Tree", "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/", "detail": "plain tree DFS returning a value up (no bounds passed down), vs today's top-down constraint propagation", "open": true, "status": "Open", "added": "2026-10-12", "solvedOn": ""}, {"pattern": "graph-dfs", "type": "Conceptual", "name": "Clone Graph", "link": "https://leetcode.com/problems/clone-graph/", "detail": "graph DFS/BFS with a visited map (old node → copy) instead of a visited flag, no cycle/component logic; vs today's parent-tracked cycle detection", "open": true, "status": "Open", "added": "2026-10-15", "solvedOn": ""}, {"pattern": "bfs", "type": "Conceptual", "name": "Level Order Sum", "link": "https://www.hellointerview.com/learn/code/breadth-first-search/level-order-sum", "detail": "plain level-order BFS with a per-level aggregate and no position bookkeeping, vs today's position-indexed width", "open": true, "status": "Open", "added": "2026-10-16", "solvedOn": ""}, {"pattern": "graph-bfs", "type": "Conceptual", "name": "Course Schedule II", "link": "https://leetcode.com/problems/course-schedule-ii/", "detail": "same Kahn indegree BFS, but RETURN the topological order (empty array on cycle) instead of a bool; edge direction now matters", "open": true, "status": "Open", "added": "2026-10-18", "solvedOn": ""}, {"pattern": "linked-list", "type": "Conceptual", "name": "Remove Nth Node From End of List", "link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/", "detail": "fast/slow with a fixed gap and pointer rewiring (dummy head), no reversal or middle-finding; vs today's reverse-half compare", "open": true, "status": "Open", "added": "2026-10-19", "solvedOn": ""}, {"pattern": "dp-1d", "type": "Conceptual", "name": "Counting Bits", "link": "https://leetcode.com/problems/counting-bits/", "detail": "1D dp where the recurrence comes from bit structure (i>>1 + low bit) instead of a last-piece split over a string", "open": true, "status": "Open", "added": "2026-10-22", "solvedOn": ""}, {"pattern": "binary-search", "type": "Conceptual", "name": "Find Minimum in Rotated Sorted Array", "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/", "detail": "same rotated array, but no target: compare mid with hi to locate the pivot (lo<hi loop, hi=mid), vs today's sorted-half range check", "open": true, "status": "Open", "added": "2026-10-23", "solvedOn": ""}, {"pattern": "dijkstra", "type": "Conceptual", "name": "Path With Minimum Effort", "link": "https://leetcode.com/problems/path-with-minimum-effort/", "detail": "Dijkstra on an implicit grid graph where path cost = MAX edge (bottleneck), not SUM; no hop limit, so the stale-skip is back", "open": false, "status": "Closed 2026-11-04", "added": "2026-10-27", "solvedOn": "2026-11-04"}, {"pattern": "greedy", "type": "Conceptual", "name": "Gas Station", "link": "https://leetcode.com/problems/gas-station/", "detail": "greedy on a circular route: reset the start when the running tank goes negative, vs today's single running-min scan", "open": true, "status": "Open", "added": "2026-11-04", "solvedOn": ""}]};
+
+// ---------- helpers ----------
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const NS = 'http://www.w3.org/2000/svg';
+const s = (tag, attrs = {}, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const pd = str => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const now = new Date();
+const TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const safeLink = u => (/^https?:\/\//.test(u || '') ? u : null);
+const link = (text, url) => safeLink(url) ? h('a', { href: url, target: '_blank', rel: 'noopener' }, text) : text;
+
+const stageChip = n => h('span', { class: 'stg' }, h('i', { style: `background:var(--s${Math.min(Math.max(n, 1), 6)})` }), `S${n}`);
+const flag = (kind, icon, text) => h('span', { class: `flag ${kind}` }, h('i', {}, icon), text);
+
+function sprite(rows, colors, px) {
+  const w = Math.max(...rows.map(r => r.length));
+  const svg = s('svg', { width: w * px, height: rows.length * px, viewBox: `0 0 ${w} ${rows.length}`, 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (colors[ch]) svg.append(s('rect', { x, y, width: 1, height: 1, fill: colors[ch] })); }));
+  return svg;
+}
+const HERO = ['...aaaa...', '..aaaaaa..', '..awwwwa..', '..awkwka..', '..awwwwa..', '...bbbb..s', '..bbbbbbs.', '.wbbbbbs..', '..bbbbbb..', '..bb..bb..', '..kk..kk..'];
+const BOSS = ['....mmmm....', '..mmmmmmmm..', '.mmmmmmmmmm.', '.mmwwmmwwmm.', 'mmmwkmmwkmmm', 'mmmmmmmmmmmm', 'mmmkmmmmkmmm', 'mmmmkkkkmmmm', '.mm.mm.mm.m.'];
+
+// ---------- derived data ----------
+const cards = Object.entries(D.cards).map(([file, c]) => ({ file, ...c }));
+const active = cards.filter(c => !c.graduated);
+const due = active.filter(c => c.review && pd(c.review) <= TODAY).sort((a, b) => a.review.localeCompare(b.review));
+const overdue = due.filter(c => pd(c.review) < TODAY);
+const quests = D.zones.flatMap(z => z.quests);
+const sheetDone = quests.filter(q => q.done).length;
+const solvedDates = cards.map(c => c.solved).filter(Boolean);
+const dateSet = new Set(solvedDates);
+let streak = 0;
+for (let d = dateSet.has(iso(TODAY)) ? TODAY : addDays(TODAY, -1); dateSet.has(iso(d)); d = addDays(d, -1)) streak++;
+const last7 = solvedDates.filter(x => dayDiff(TODAY, pd(x)) < 7 && pd(x) <= TODAY).length;
+const inTarget = D.times.filter(t => t.actual <= t.target).length;
+
+// ---------- banner ----------
+document.getElementById('stamp').textContent = `sheet: ${D.sheet.id} · data read ${D.generated}`;
+{
+  const pct = quests.length ? Math.round(100 * sheetDone / quests.length) : 0;
+  const boss = due[0];
+  document.getElementById('banner').append(
+    h('div', { class: 'hero' }, sprite(HERO, { a: '#9085e9', w: '#f0efec', k: '#0c0c0d', b: '#3987e5', s: '#c3c2b7' }, 8)),
+    h('div', {},
+      h('div', { class: 'ready' }, '>>> PROGRESS LOADED_'),
+      h('div', { class: 'headline' }, `${sheetDone} of ${quests.length} quests cleared`),
+      h('div', { class: 'bar', role: 'img', 'aria-label': `${pct}% of the sheet done` }, h('i', { style: `width:${pct}%` })),
+      h('div', { class: 'muted', style: 'margin-top:6px;font-size:11px' }, `${pct}% of ${D.sheet.title}`)),
+    h('div', { class: 'boss' },
+      sprite(BOSS, boss ? { m: '#d55181', w: '#f0efec', k: '#0c0c0d' } : { m: '#3a3a37', w: '#8f8e85', k: '#0c0c0d' }, 6),
+      h('div', { class: 'tag' }, boss ? 'BOSS_WAITING' : 'NO_BOSS_IN_SIGHT'),
+      h('div', { class: 'name' }, boss
+        ? [boss.problem, h('div', { class: 'muted' }, boss.review === iso(TODAY) ? 'review due today' : `review ${plural(dayDiff(TODAY, pd(boss.review)), 'day')} overdue`)]
+        : h('span', { class: 'muted' }, 'no reviews due'))));
+}
+
+// ---------- tiles ----------
+{
+  const tile = (k, v, sub, d) => h('div', { class: 'tile' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v, sub && h('small', {}, sub)), h('div', { class: 'd' }, d));
+  const upcoming = active.filter(c => c.review && pd(c.review) > TODAY && dayDiff(pd(c.review), TODAY) <= 7).length;
+  document.getElementById('tiles').append(
+    tile('Cards solved', String(cards.length), null, D.bonus.length ? `${cards.length - D.bonus.length} on this sheet · ${D.bonus.length} outside it` : 'all on this sheet'),
+    tile('Reviews due', String(due.length), null, `${overdue.length} overdue · ${upcoming} more in the next 7 days`),
+    tile('Solve streak', String(streak), streak === 1 ? ' day' : ' days', `${plural(last7, 'solve')} in the last 7 days`),
+    tile('Within time target', String(inTarget), ` / ${D.times.length}`, 'timed solves at or under target'));
+}
+
+// ---------- zones ----------
+const zoneList = D.zones.map((z, i) => ({ ...z, label: `ZONE ${i + 1}` }));
+if (D.bonus.length) zoneList.push({
+  name: 'Bonus quests', tag: 'outside the active sheet', label: 'BONUS', bonus: true,
+  quests: D.bonus.map(f => ({ name: D.cards[f].problem, diff: D.cards[f].diff, link: (D.cards[f].links || [])[0] || '', done: true, file: f })),
+});
+{
+  const root = document.getElementById('zones');
+  zoneList.forEach(z => {
+    const done = z.quests.filter(q => q.done);
+    const zc = done.map(q => D.cards[q.file]).filter(Boolean).sort((a, b) => a.stage - b.stage);
+    const zdue = zc.filter(c => !c.graduated && c.review && pd(c.review) <= TODAY).length;
+    const pct = z.quests.length ? 100 * done.length / z.quests.length : 0;
+    const state = z.bonus ? '' : done.length === z.quests.length ? 'CLEARED' : done.length === 0 ? 'NOT STARTED' : '';
+    root.append(h('button', { class: 'zone' + (done.length ? '' : ' empty'), type: 'button', onclick: () => openZone(z), 'aria-label': `${z.name}: ${done.length} of ${z.quests.length} done. Open quest list.` },
+      h('div', { class: 'zone-top' }, h('span', {}, z.label), h('span', {}, state)),
+      h('h3', {}, z.name),
+      h('div', { class: 'bar' }, h('i', { style: `width:${pct}%` })),
+      h('div', { class: 'zone-meta' }, h('span', {}, `QUESTS: ${z.quests.length}`), h('span', {}, z.bonus ? `${done.length} DONE` : `${done.length}/${z.quests.length} DONE`)),
+      h('div', { class: 'chips' }, zc.map(c => stageChip(c.stage)), zdue ? flag('critical', '!', `${zdue} due`) : null)));
+  });
+}
+
+function openZone(z) {
+  const dlg = document.getElementById('zone-dialog');
+  const rows = z.quests.map(q => {
+    const c = q.file ? D.cards[q.file] : null;
+    const dueNow = c && !c.graduated && c.review && pd(c.review) <= TODAY;
+    return h('tr', { class: q.done ? '' : 'todo' },
+      h('td', {}, q.done ? flag('good', '✓', 'done') : h('span', { class: 'flag' }, h('i', {}, '○'), 'todo')),
+      h('td', {}, link(q.name, q.link), c && c.tag ? h('div', { class: 'muted', style: 'font-size:11px' }, c.tag) : null),
+      h('td', {}, q.diff || ''),
+      h('td', {}, c ? stageChip(c.stage) : ''),
+      h('td', {}, c ? (c.graduated ? 'graduated' : dueNow ? flag('critical', '!', `due ${short(pd(c.review))}`) : short(pd(c.review))) : ''),
+      h('td', {}, c ? (c.rating || '—') : ''));
+  });
+  dlg.replaceChildren(
+    h('div', { class: 'dhead' },
+      h('div', {}, h('div', { class: 'muted caps', style: 'font-size:10px' }, `${z.label} · tag: ${z.tag}`), h('h3', { id: 'zone-dialog-title' }, z.name)),
+      h('button', { class: 'x', type: 'button', onclick: () => dlg.close(), 'aria-label': 'Close' }, 'X')),
+    h('div', { class: 'scroll', style: 'max-height:62vh' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['Status', 'Quest', 'Diff', 'Stage', 'Next review', 'Last rating'].map(t => h('th', {}, t)))),
+      h('tbody', {}, rows))));
+  dlg.showModal();
+}
+document.getElementById('zone-dialog').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+// ---------- review queue ----------
+{
+  document.getElementById('queue-title').textContent = `Review queue · ${due.length} due`;
+  const root = document.getElementById('queue');
+  if (!due.length) root.append(h('div', { class: 'empty-note' }, 'Nothing due. Queue is clear.'));
+  else root.append(h('table', {},
+    h('thead', {}, h('tr', {}, ['Problem', 'Stage', 'Due', 'Last rating', 'Reviews'].map((t, i) => h('th', { class: i === 4 ? 'num' : '' }, t)))),
+    h('tbody', {}, due.map(c => {
+      const late = dayDiff(TODAY, pd(c.review));
+      return h('tr', {},
+        h('td', {}, link(c.problem, (c.links || [])[0]), h('div', { class: 'muted', style: 'font-size:11px' }, c.tag)),
+        h('td', {}, stageChip(c.stage)),
+        h('td', {}, late ? flag('critical', '!', `${plural(late, 'day')} late`) : flag('warning', '▲', 'today'), h('div', { class: 'muted', style: 'font-size:11px' }, short(pd(c.review)))),
+        h('td', {}, c.rating || 'never reviewed'),
+        h('td', { class: 'num' }, String(c.count)));
+    }))));
+}
+
+// ---------- stage ladder ----------
+{
+  const counts = [1, 2, 3, 4, 5, 6].map(n => active.filter(c => c.stage === n).length);
+  const max = Math.max(1, ...counts);
+  const grid = h('div', { class: 'ladder' });
+  counts.forEach((n, i) => {
+    const every = D.intervals[String(i + 1)];
+    grid.append(
+      h('span', {}, stageChip(i + 1), h('span', { class: 'muted' }, every ? ` · every ${every}d` : '')),
+      h('div', { class: 'track' }, h('i', { style: `width:${100 * n / max}%;background:var(--s${i + 1})` })),
+      h('span', {}, String(n)));
+  });
+  const grads = cards.length - active.length;
+  const never = active.filter(c => c.count === 0).length;
+  document.getElementById('ladder').append(grid,
+    h('div', { class: 'muted', style: 'font-size:11px;margin-top:12px' }, `${plural(active.length, 'card')} in rotation · ${grads} graduated · ${never} never reviewed`));
+}
+
+// ---------- solve time vs target ----------
+{
+  const root = document.getElementById('times');
+  const T = D.times;
+  if (!T.length) root.append(h('div', { class: 'empty-note' }, 'No timed solves yet.'));
+  else {
+    const over = T.length - inTarget;
+    root.append(h('div', { class: 'legend' },
+      h('span', {}, h('i', { class: 'sw', style: 'background:var(--good)' }), `✓ at or under target (${inTarget})`),
+      h('span', {}, h('i', { class: 'sw', style: 'background:var(--warning)' }), `▲ over target (${over})`),
+      h('span', {}, h('i', { class: 'sw', style: 'height:0;width:16px;border-top:2px dashed #c3c2b7;vertical-align:3px' }), '1× = the target for that difficulty')));
+    const W = 640, H = 230, L = 34, R = 8, Tp = 12, B = 24;
+    const ratios = T.map(t => t.actual / t.target);
+    const max = Math.max(1.5, Math.ceil(Math.max(...ratios) * 2) / 2);
+    const y = v => Tp + (H - Tp - B) * (1 - v / max);
+    const step = (W - L - R) / T.length, bw = Math.max(3, step - 2);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Each solve as a multiple of its time target, oldest first' });
+    for (let v = 0; v <= max + 1e-9; v += 0.5) {
+      svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 1 ? '#c3c2b7' : '#3a3a37', 'stroke-width': v === 1 ? 1.5 : 1, 'stroke-dasharray': v === 1 ? '5 4' : null }));
+      svg.append(s('text', { x: L - 6, y: y(v) + 3, 'text-anchor': 'end' }, `${v}×`));
+    }
+    let lastMonth = '';
+    T.forEach((t, i) => {
+      const x = L + i * step + (step - bw) / 2, r = ratios[i], ok = t.actual <= t.target;
+      svg.append(s('rect', { x, y: y(r), width: bw, height: y(0) - y(r), fill: ok ? 'var(--good)' : 'var(--warning)' }));
+      const hit = s('rect', { x: L + i * step, y: Tp, width: step, height: H - Tp - B, fill: 'transparent' });
+      hit.dataset.tip = `${t.problem}\n${t.date} · ${t.diff}\n${t.actual} min vs ${t.target} target · ${ok ? '✓ within' : '▲ over'}${t.note ? `\n(${t.note})` : ''}`;
+      svg.append(hit);
+      const month = t.date.slice(0, 7);
+      if (month !== lastMonth) { svg.append(s('text', { x: L + i * step, y: H - 8 }, pd(t.date).toLocaleDateString('en-GB', { month: 'short' }).toUpperCase())); lastMonth = month; }
+    });
+    root.append(svg,
+      h('details', {}, h('summary', {}, 'View as table'),
+        h('div', { class: 'scroll', style: 'max-height:260px;margin-top:8px' }, h('table', {},
+          h('thead', {}, h('tr', {}, ['Date', 'Problem', 'Diff', 'Target', 'Actual'].map((t, i) => h('th', { class: i > 2 ? 'num' : '' }, t)))),
+          h('tbody', {}, [...T].reverse().map(t => h('tr', {}, h('td', {}, t.date), h('td', {}, t.problem), h('td', {}, t.diff), h('td', { class: 'num' }, `${t.target} min`),
+            h('td', { class: 'num' }, t.actual <= t.target ? flag('good', '✓', `${t.actual} min`) : flag('warning', '▲', `${t.actual} min`)))))))));
+  }
+}
+
+// ---------- activity ----------
+{
+  const root = document.getElementById('activity');
+  if (!solvedDates.length) root.append(h('div', { class: 'empty-note' }, 'No solves yet.'));
+  else {
+    const byDay = {};
+    cards.forEach(c => { if (c.solved) (byDay[c.solved] = byDay[c.solved] || []).push(c.problem); });
+    const first = pd([...solvedDates].sort()[0]);
+    const start = addDays(first, -((first.getDay() + 6) % 7)); // Monday of the first week
+    const weeks = Math.floor(dayDiff(TODAY, start) / 7) + 1;
+    const C = 13, G = 3, L = 22, Tp = 16;
+    const svg = s('svg', { width: L + weeks * (C + G), height: Tp + 7 * (C + G), role: 'img', 'aria-label': 'Solves per day since the first solve' });
+    ['M', '', 'W', '', 'F', '', ''].forEach((d, i) => d && svg.append(s('text', { x: 0, y: Tp + i * (C + G) + 10 }, d)));
+    let lastMonth = -1;
+    for (let w = 0; w < weeks; w++) {
+      const monday = addDays(start, w * 7);
+      if (monday.getMonth() !== lastMonth) { svg.append(s('text', { x: L + w * (C + G), y: 10 }, monday.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase())); lastMonth = monday.getMonth(); }
+      for (let d = 0; d < 7; d++) {
+        const day = addDays(monday, d);
+        if (day > TODAY) continue;
+        const list = byDay[iso(day)] || [];
+        const cell = s('rect', { x: L + w * (C + G), y: Tp + d * (C + G), width: C, height: C, fill: list.length >= 2 ? 'var(--a2)' : list.length ? 'var(--a1)' : 'var(--surface-2)' });
+        cell.dataset.tip = `${day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })} · ${plural(list.length, 'solve')}${list.length ? '\n' + list.join('\n') : ''}`;
+        svg.append(cell);
+      }
+    }
+    const days = Object.keys(byDay).length;
+    root.append(
+      h('div', { class: 'legend' },
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--surface-2)' }), '0'),
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--a1)' }), '1 solve'),
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--a2)' }), '2 or more')),
+      h('div', { style: 'overflow-x:auto' }, svg),
+      h('div', { class: 'muted', style: 'font-size:11px;margin-top:10px' }, `${plural(cards.length, 'solve')} across ${plural(days, 'day')} since ${short(first)}`));
+  }
+}
+
+// ---------- drills ----------
+{
+  const root = document.getElementById('drills');
+  const open = D.drills.filter(d => d.open).sort((a, b) => a.added.localeCompare(b.added));
+  if (!open.length) root.append(h('li', { class: 'empty-note' }, 'No open drills.'));
+  open.forEach(d => {
+    const age = /^\d{4}-\d{2}-\d{2}$/.test(d.added) ? dayDiff(TODAY, pd(d.added)) : null;
+    root.append(h('li', {},
+      h('div', {}, link(d.name, d.link)),
+      h('div', { class: 'meta' }, h('span', {}, d.pattern), h('span', {}, d.type), age != null && h('span', {}, `open ${plural(age, 'day')}`),
+        d.solvedOn && flag('good', '✓', `card solved ${d.solvedOn}, row still Open`)),
+      d.detail && h('div', { class: 'detail' }, d.detail)));
+  });
+}
+
+document.getElementById('footer').append('Read-only view of notes/REVIEW.md, the active sheet, notes/TIME-LOG.md and notes/GAP-DRILLS.md. Refresh with ', h('code', {}, 'python3 dashboard/build.py'), '. Due dates are computed when the page opens.');
+
+// ---------- tooltip ----------
+{
+  const tip = document.getElementById('tip');
+  document.addEventListener('mousemove', e => {
+    const t = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.textContent = t.dataset.tip;
+    tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 8) + 'px';
+    tip.style.top = Math.min(e.clientY + 14, innerHeight - r.height - 8) + 'px';
+  });
+}
+</script>
+</body>
+</html>

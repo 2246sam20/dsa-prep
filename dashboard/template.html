@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Quest — DSA progress</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0c0c0d;
+  --surface-1: #1a1a19;
+  --surface-2: #262624;
+  --line: #f0efec;
+  --line-soft: #3a3a37;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8f8e85;
+  --accent: #9085e9;
+  /* stage ramp: one hue, brighter = higher stage */
+  --s1: #184f95; --s2: #256abf; --s3: #3987e5; --s4: #6da7ec; --s5: #9ec5f4; --s6: #cde2fb;
+  /* activity ramp */
+  --a1: #12775a; --a2: #2fd09a;
+  /* status: always paired with an icon and a label */
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text-primary);
+  font: 13px/1.5 var(--mono); letter-spacing: .02em;
+}
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; }
+.caps { text-transform: uppercase; letter-spacing: .12em; }
+.muted { color: var(--text-muted); }
+.sec { color: var(--text-secondary); }
+
+header.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-bottom: 3px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+}
+.logo { font-size: 17px; font-weight: 800; letter-spacing: .28em; }
+.logo b { color: var(--accent); }
+
+.panel {
+  background: var(--surface-1); border: 3px solid var(--line);
+  box-shadow: 6px 6px 0 var(--line-soft); padding: 16px;
+}
+h2 {
+  font-size: 14px; margin: 34px 0 14px; font-weight: 800; color: var(--accent);
+  text-transform: uppercase; letter-spacing: .16em;
+  border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 4px;
+}
+h2 span { color: var(--text-muted); }
+.panel > h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+
+/* banner */
+.banner { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; }
+.banner .ready { color: var(--a2); font-size: 11px; letter-spacing: .14em; }
+.banner .headline { font-size: 26px; font-weight: 800; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase; margin: 4px 0 12px; }
+.boss { text-align: center; max-width: 230px; }
+.boss .tag { font-size: 11px; letter-spacing: .14em; color: var(--text-secondary); }
+.boss .name { font-size: 12px; margin-top: 4px; }
+
+.bar { height: 14px; background: var(--surface-2); border: 2px solid var(--line-soft); }
+.bar > i {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--text-primary) 0 8px, transparent 8px 10px);
+}
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+.tile { background: var(--surface-1); border: 3px solid var(--line-soft); padding: 12px 14px; }
+.tile .k { font-size: 11px; color: var(--text-secondary); letter-spacing: .14em; text-transform: uppercase; }
+.tile .v { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 2px 0; }
+.tile .v small { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+.tile .d { font-size: 11px; color: var(--text-muted); }
+
+/* zones */
+.zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 18px; }
+button.zone {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface-1); border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--line-soft);
+  padding: 14px; min-height: 172px;
+}
+button.zone:hover, button.zone:focus-visible { outline: none; border-color: var(--accent); box-shadow: 6px 6px 0 var(--accent); transform: translate(-1px, -1px); }
+button.zone.empty { border-color: var(--line-soft); }
+.zone-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .14em; color: var(--text-muted); }
+.zone h3 { margin: 0; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.35; flex: 1; }
+.zone-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); letter-spacing: .08em; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 8px; min-height: 18px; }
+.stg { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.stg i { width: 10px; height: 10px; display: inline-block; }
+.flag { font-size: 11px; white-space: nowrap; }
+.flag i { font-style: normal; font-weight: 800; margin-right: 4px; }
+.flag.good i { color: var(--good); } .flag.warning i { color: var(--warning); } .flag.critical i { color: var(--critical); }
+
+/* lower grid */
+.grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+.grid2 + .grid2 { margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; padding: 4px 8px 6px 0; border-bottom: 2px solid var(--line-soft); }
+td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+td.num, th.num { text-align: right; padding-right: 0; }
+.scroll { max-height: 380px; overflow: auto; }
+.empty-note { color: var(--text-muted); padding: 10px 0; }
+
+.ladder { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 10px; align-items: center; font-size: 12px; }
+.ladder .track { height: 12px; background: var(--surface-2); }
+.ladder .track i { display: block; height: 100%; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+svg text { font-family: var(--mono); fill: var(--text-muted); font-size: 10px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-size: 11px; color: var(--text-secondary); letter-spacing: .1em; text-transform: uppercase; }
+
+.drills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 0 28px; }
+.drills li { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.drills .meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.drills .detail { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+#tip {
+  position: fixed; z-index: 50; pointer-events: none; display: none; max-width: 300px; white-space: pre-line;
+  background: var(--page); border: 2px solid var(--line); padding: 7px 9px; font-size: 11px; line-height: 1.45;
+}
+
+dialog { background: var(--surface-1); color: var(--text-primary); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--accent); padding: 18px; width: min(820px, 94vw); max-height: 86vh; font: inherit; }
+dialog::backdrop { background: rgba(0, 0, 0, .72); }
+dialog .dhead { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; }
+dialog h3 { margin: 0; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; }
+dialog button.x { font: inherit; background: none; color: var(--text-primary); border: 2px solid var(--line); cursor: pointer; padding: 2px 9px; }
+dialog button.x:hover { border-color: var(--accent); }
+tr.todo td { color: var(--text-muted); }
+
+footer { margin-top: 40px; color: var(--text-muted); font-size: 11px; border-top: 2px solid var(--line-soft); padding-top: 12px; }
+code { background: var(--surface-2); padding: 1px 5px; }
+
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .banner { grid-template-columns: 1fr; }
+  .banner .hero, .boss { justify-self: start; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><b>&gt;_</b> PATTERN QUEST</div>
+    <div class="muted caps" id="stamp" style="font-size:11px"></div>
+  </header>
+
+  <section class="panel banner" id="banner"></section>
+  <section class="tiles" id="tiles"></section>
+
+  <h2>World map <span>//</span> zones</h2>
+  <section class="zones" id="zones"></section>
+
+  <h2>Review board <span>//</span> spaced repetition</h2>
+  <section class="grid2">
+    <div class="panel"><h3 id="queue-title">Review queue</h3><div class="scroll" id="queue"></div></div>
+    <div class="panel"><h3>Stage ladder</h3><div id="ladder"></div></div>
+  </section>
+
+  <h2>Run log <span>//</span> time and activity</h2>
+  <section class="grid2">
+    <div class="panel"><h3>Solve time vs target</h3><div id="times"></div></div>
+    <div class="panel"><h3>Solves per day</h3><div id="activity"></div></div>
+  </section>
+
+  <h2>Side quests <span>//</span> open gap drills</h2>
+  <section class="panel"><ul class="drills" id="drills"></ul></section>
+
+  <footer id="footer"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<dialog id="zone-dialog" aria-labelledby="zone-dialog-title"></dialog>
+
+<script>
+const D = /*__DATA__*/null;
+
+// ---------- helpers ----------
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const NS = 'http://www.w3.org/2000/svg';
+const s = (tag, attrs = {}, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const pd = str => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const now = new Date();
+const TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const safeLink = u => (/^https?:\/\//.test(u || '') ? u : null);
+const link = (text, url) => safeLink(url) ? h('a', { href: url, target: '_blank', rel: 'noopener' }, text) : text;
+
+const stageChip = n => h('span', { class: 'stg' }, h('i', { style: `background:var(--s${Math.min(Math.max(n, 1), 6)})` }), `S${n}`);
+const flag = (kind, icon, text) => h('span', { class: `flag ${kind}` }, h('i', {}, icon), text);
+
+function sprite(rows, colors, px) {
+  const w = Math.max(...rows.map(r => r.length));
+  const svg = s('svg', { width: w * px, height: rows.length * px, viewBox: `0 0 ${w} ${rows.length}`, 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' });
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (colors[ch]) svg.append(s('rect', { x, y, width: 1, height: 1, fill: colors[ch] })); }));
+  return svg;
+}
+const HERO = ['...aaaa...', '..aaaaaa..', '..awwwwa..', '..awkwka..', '..awwwwa..', '...bbbb..s', '..bbbbbbs.', '.wbbbbbs..', '..bbbbbb..', '..bb..bb..', '..kk..kk..'];
+const BOSS = ['....mmmm....', '..mmmmmmmm..', '.mmmmmmmmmm.', '.mmwwmmwwmm.', 'mmmwkmmwkmmm', 'mmmmmmmmmmmm', 'mmmkmmmmkmmm', 'mmmmkkkkmmmm', '.mm.mm.mm.m.'];
+
+// ---------- derived data ----------
+const cards = Object.entries(D.cards).map(([file, c]) => ({ file, ...c }));
+const active = cards.filter(c => !c.graduated);
+const due = active.filter(c => c.review && pd(c.review) <= TODAY).sort((a, b) => a.review.localeCompare(b.review));
+const overdue = due.filter(c => pd(c.review) < TODAY);
+const quests = D.zones.flatMap(z => z.quests);
+const sheetDone = quests.filter(q => q.done).length;
+const solvedDates = cards.map(c => c.solved).filter(Boolean);
+const dateSet = new Set(solvedDates);
+let streak = 0;
+for (let d = dateSet.has(iso(TODAY)) ? TODAY : addDays(TODAY, -1); dateSet.has(iso(d)); d = addDays(d, -1)) streak++;
+const last7 = solvedDates.filter(x => dayDiff(TODAY, pd(x)) < 7 && pd(x) <= TODAY).length;
+const inTarget = D.times.filter(t => t.actual <= t.target).length;
+
+// ---------- banner ----------
+document.getElementById('stamp').textContent = `sheet: ${D.sheet.id} · data read ${D.generated}`;
+{
+  const pct = quests.length ? Math.round(100 * sheetDone / quests.length) : 0;
+  const boss = due[0];
+  document.getElementById('banner').append(
+    h('div', { class: 'hero' }, sprite(HERO, { a: '#9085e9', w: '#f0efec', k: '#0c0c0d', b: '#3987e5', s: '#c3c2b7' }, 8)),
+    h('div', {},
+      h('div', { class: 'ready' }, '>>> PROGRESS LOADED_'),
+      h('div', { class: 'headline' }, `${sheetDone} of ${quests.length} quests cleared`),
+      h('div', { class: 'bar', role: 'img', 'aria-label': `${pct}% of the sheet done` }, h('i', { style: `width:${pct}%` })),
+      h('div', { class: 'muted', style: 'margin-top:6px;font-size:11px' }, `${pct}% of ${D.sheet.title}`)),
+    h('div', { class: 'boss' },
+      sprite(BOSS, boss ? { m: '#d55181', w: '#f0efec', k: '#0c0c0d' } : { m: '#3a3a37', w: '#8f8e85', k: '#0c0c0d' }, 6),
+      h('div', { class: 'tag' }, boss ? 'BOSS_WAITING' : 'NO_BOSS_IN_SIGHT'),
+      h('div', { class: 'name' }, boss
+        ? [boss.problem, h('div', { class: 'muted' }, boss.review === iso(TODAY) ? 'review due today' : `review ${plural(dayDiff(TODAY, pd(boss.review)), 'day')} overdue`)]
+        : h('span', { class: 'muted' }, 'no reviews due'))));
+}
+
+// ---------- tiles ----------
+{
+  const tile = (k, v, sub, d) => h('div', { class: 'tile' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v, sub && h('small', {}, sub)), h('div', { class: 'd' }, d));
+  const upcoming = active.filter(c => c.review && pd(c.review) > TODAY && dayDiff(pd(c.review), TODAY) <= 7).length;
+  document.getElementById('tiles').append(
+    tile('Cards solved', String(cards.length), null, D.bonus.length ? `${cards.length - D.bonus.length} on this sheet · ${D.bonus.length} outside it` : 'all on this sheet'),
+    tile('Reviews due', String(due.length), null, `${overdue.length} overdue · ${upcoming} more in the next 7 days`),
+    tile('Solve streak', String(streak), streak === 1 ? ' day' : ' days', `${plural(last7, 'solve')} in the last 7 days`),
+    tile('Within time target', String(inTarget), ` / ${D.times.length}`, 'timed solves at or under target'));
+}
+
+// ---------- zones ----------
+const zoneList = D.zones.map((z, i) => ({ ...z, label: `ZONE ${i + 1}` }));
+if (D.bonus.length) zoneList.push({
+  name: 'Bonus quests', tag: 'outside the active sheet', label: 'BONUS', bonus: true,
+  quests: D.bonus.map(f => ({ name: D.cards[f].problem, diff: D.cards[f].diff, link: (D.cards[f].links || [])[0] || '', done: true, file: f })),
+});
+{
+  const root = document.getElementById('zones');
+  zoneList.forEach(z => {
+    const done = z.quests.filter(q => q.done);
+    const zc = done.map(q => D.cards[q.file]).filter(Boolean).sort((a, b) => a.stage - b.stage);
+    const zdue = zc.filter(c => !c.graduated && c.review && pd(c.review) <= TODAY).length;
+    const pct = z.quests.length ? 100 * done.length / z.quests.length : 0;
+    const state = z.bonus ? '' : done.length === z.quests.length ? 'CLEARED' : done.length === 0 ? 'NOT STARTED' : '';
+    root.append(h('button', { class: 'zone' + (done.length ? '' : ' empty'), type: 'button', onclick: () => openZone(z), 'aria-label': `${z.name}: ${done.length} of ${z.quests.length} done. Open quest list.` },
+      h('div', { class: 'zone-top' }, h('span', {}, z.label), h('span', {}, state)),
+      h('h3', {}, z.name),
+      h('div', { class: 'bar' }, h('i', { style: `width:${pct}%` })),
+      h('div', { class: 'zone-meta' }, h('span', {}, `QUESTS: ${z.quests.length}`), h('span', {}, z.bonus ? `${done.length} DONE` : `${done.length}/${z.quests.length} DONE`)),
+      h('div', { class: 'chips' }, zc.map(c => stageChip(c.stage)), zdue ? flag('critical', '!', `${zdue} due`) : null)));
+  });
+}
+
+function openZone(z) {
+  const dlg = document.getElementById('zone-dialog');
+  const rows = z.quests.map(q => {
+    const c = q.file ? D.cards[q.file] : null;
+    const dueNow = c && !c.graduated && c.review && pd(c.review) <= TODAY;
+    return h('tr', { class: q.done ? '' : 'todo' },
+      h('td', {}, q.done ? flag('good', '✓', 'done') : h('span', { class: 'flag' }, h('i', {}, '○'), 'todo')),
+      h('td', {}, link(q.name, q.link), c && c.tag ? h('div', { class: 'muted', style: 'font-size:11px' }, c.tag) : null),
+      h('td', {}, q.diff || ''),
+      h('td', {}, c ? stageChip(c.stage) : ''),
+      h('td', {}, c ? (c.graduated ? 'graduated' : dueNow ? flag('critical', '!', `due ${short(pd(c.review))}`) : short(pd(c.review))) : ''),
+      h('td', {}, c ? (c.rating || '—') : ''));
+  });
+  dlg.replaceChildren(
+    h('div', { class: 'dhead' },
+      h('div', {}, h('div', { class: 'muted caps', style: 'font-size:10px' }, `${z.label} · tag: ${z.tag}`), h('h3', { id: 'zone-dialog-title' }, z.name)),
+      h('button', { class: 'x', type: 'button', onclick: () => dlg.close(), 'aria-label': 'Close' }, 'X')),
+    h('div', { class: 'scroll', style: 'max-height:62vh' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['Status', 'Quest', 'Diff', 'Stage', 'Next review', 'Last rating'].map(t => h('th', {}, t)))),
+      h('tbody', {}, rows))));
+  dlg.showModal();
+}
+document.getElementById('zone-dialog').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+// ---------- review queue ----------
+{
+  document.getElementById('queue-title').textContent = `Review queue · ${due.length} due`;
+  const root = document.getElementById('queue');
+  if (!due.length) root.append(h('div', { class: 'empty-note' }, 'Nothing due. Queue is clear.'));
+  else root.append(h('table', {},
+    h('thead', {}, h('tr', {}, ['Problem', 'Stage', 'Due', 'Last rating', 'Reviews'].map((t, i) => h('th', { class: i === 4 ? 'num' : '' }, t)))),
+    h('tbody', {}, due.map(c => {
+      const late = dayDiff(TODAY, pd(c.review));
+      return h('tr', {},
+        h('td', {}, link(c.problem, (c.links || [])[0]), h('div', { class: 'muted', style: 'font-size:11px' }, c.tag)),
+        h('td', {}, stageChip(c.stage)),
+        h('td', {}, late ? flag('critical', '!', `${plural(late, 'day')} late`) : flag('warning', '▲', 'today'), h('div', { class: 'muted', style: 'font-size:11px' }, short(pd(c.review)))),
+        h('td', {}, c.rating || 'never reviewed'),
+        h('td', { class: 'num' }, String(c.count)));
+    }))));
+}
+
+// ---------- stage ladder ----------
+{
+  const counts = [1, 2, 3, 4, 5, 6].map(n => active.filter(c => c.stage === n).length);
+  const max = Math.max(1, ...counts);
+  const grid = h('div', { class: 'ladder' });
+  counts.forEach((n, i) => {
+    const every = D.intervals[String(i + 1)];
+    grid.append(
+      h('span', {}, stageChip(i + 1), h('span', { class: 'muted' }, every ? ` · every ${every}d` : '')),
+      h('div', { class: 'track' }, h('i', { style: `width:${100 * n / max}%;background:var(--s${i + 1})` })),
+      h('span', {}, String(n)));
+  });
+  const grads = cards.length - active.length;
+  const never = active.filter(c => c.count === 0).length;
+  document.getElementById('ladder').append(grid,
+    h('div', { class: 'muted', style: 'font-size:11px;margin-top:12px' }, `${plural(active.length, 'card')} in rotation · ${grads} graduated · ${never} never reviewed`));
+}
+
+// ---------- solve time vs target ----------
+{
+  const root = document.getElementById('times');
+  const T = D.times;
+  if (!T.length) root.append(h('div', { class: 'empty-note' }, 'No timed solves yet.'));
+  else {
+    const over = T.length - inTarget;
+    root.append(h('div', { class: 'legend' },
+      h('span', {}, h('i', { class: 'sw', style: 'background:var(--good)' }), `✓ at or under target (${inTarget})`),
+      h('span', {}, h('i', { class: 'sw', style: 'background:var(--warning)' }), `▲ over target (${over})`),
+      h('span', {}, h('i', { class: 'sw', style: 'height:0;width:16px;border-top:2px dashed #c3c2b7;vertical-align:3px' }), '1× = the target for that difficulty')));
+    const W = 640, H = 230, L = 34, R = 8, Tp = 12, B = 24;
+    const ratios = T.map(t => t.actual / t.target);
+    const max = Math.max(1.5, Math.ceil(Math.max(...ratios) * 2) / 2);
+    const y = v => Tp + (H - Tp - B) * (1 - v / max);
+    const step = (W - L - R) / T.length, bw = Math.max(3, step - 2);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Each solve as a multiple of its time target, oldest first' });
+    for (let v = 0; v <= max + 1e-9; v += 0.5) {
+      svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 1 ? '#c3c2b7' : '#3a3a37', 'stroke-width': v === 1 ? 1.5 : 1, 'stroke-dasharray': v === 1 ? '5 4' : null }));
+      svg.append(s('text', { x: L - 6, y: y(v) + 3, 'text-anchor': 'end' }, `${v}×`));
+    }
+    let lastMonth = '';
+    T.forEach((t, i) => {
+      const x = L + i * step + (step - bw) / 2, r = ratios[i], ok = t.actual <= t.target;
+      svg.append(s('rect', { x, y: y(r), width: bw, height: y(0) - y(r), fill: ok ? 'var(--good)' : 'var(--warning)' }));
+      const hit = s('rect', { x: L + i * step, y: Tp, width: step, height: H - Tp - B, fill: 'transparent' });
+      hit.dataset.tip = `${t.problem}\n${t.date} · ${t.diff}\n${t.actual} min vs ${t.target} target · ${ok ? '✓ within' : '▲ over'}${t.note ? `\n(${t.note})` : ''}`;
+      svg.append(hit);
+      const month = t.date.slice(0, 7);
+      if (month !== lastMonth) { svg.append(s('text', { x: L + i * step, y: H - 8 }, pd(t.date).toLocaleDateString('en-GB', { month: 'short' }).toUpperCase())); lastMonth = month; }
+    });
+    root.append(svg,
+      h('details', {}, h('summary', {}, 'View as table'),
+        h('div', { class: 'scroll', style: 'max-height:260px;margin-top:8px' }, h('table', {},
+          h('thead', {}, h('tr', {}, ['Date', 'Problem', 'Diff', 'Target', 'Actual'].map((t, i) => h('th', { class: i > 2 ? 'num' : '' }, t)))),
+          h('tbody', {}, [...T].reverse().map(t => h('tr', {}, h('td', {}, t.date), h('td', {}, t.problem), h('td', {}, t.diff), h('td', { class: 'num' }, `${t.target} min`),
+            h('td', { class: 'num' }, t.actual <= t.target ? flag('good', '✓', `${t.actual} min`) : flag('warning', '▲', `${t.actual} min`)))))))));
+  }
+}
+
+// ---------- activity ----------
+{
+  const root = document.getElementById('activity');
+  if (!solvedDates.length) root.append(h('div', { class: 'empty-note' }, 'No solves yet.'));
+  else {
+    const byDay = {};
+    cards.forEach(c => { if (c.solved) (byDay[c.solved] = byDay[c.solved] || []).push(c.problem); });
+    const first = pd([...solvedDates].sort()[0]);
+    const start = addDays(first, -((first.getDay() + 6) % 7)); // Monday of the first week
+    const weeks = Math.floor(dayDiff(TODAY, start) / 7) + 1;
+    const C = 13, G = 3, L = 22, Tp = 16;
+    const svg = s('svg', { width: L + weeks * (C + G), height: Tp + 7 * (C + G), role: 'img', 'aria-label': 'Solves per day since the first solve' });
+    ['M', '', 'W', '', 'F', '', ''].forEach((d, i) => d && svg.append(s('text', { x: 0, y: Tp + i * (C + G) + 10 }, d)));
+    let lastMonth = -1;
+    for (let w = 0; w < weeks; w++) {
+      const monday = addDays(start, w * 7);
+      if (monday.getMonth() !== lastMonth) { svg.append(s('text', { x: L + w * (C + G), y: 10 }, monday.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase())); lastMonth = monday.getMonth(); }
+      for (let d = 0; d < 7; d++) {
+        const day = addDays(monday, d);
+        if (day > TODAY) continue;
+        const list = byDay[iso(day)] || [];
+        const cell = s('rect', { x: L + w * (C + G), y: Tp + d * (C + G), width: C, height: C, fill: list.length >= 2 ? 'var(--a2)' : list.length ? 'var(--a1)' : 'var(--surface-2)' });
+        cell.dataset.tip = `${day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })} · ${plural(list.length, 'solve')}${list.length ? '\n' + list.join('\n') : ''}`;
+        svg.append(cell);
+      }
+    }
+    const days = Object.keys(byDay).length;
+    root.append(
+      h('div', { class: 'legend' },
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--surface-2)' }), '0'),
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--a1)' }), '1 solve'),
+        h('span', {}, h('i', { class: 'sw', style: 'background:var(--a2)' }), '2 or more')),
+      h('div', { style: 'overflow-x:auto' }, svg),
+      h('div', { class: 'muted', style: 'font-size:11px;margin-top:10px' }, `${plural(cards.length, 'solve')} across ${plural(days, 'day')} since ${short(first)}`));
+  }
+}
+
+// ---------- drills ----------
+{
+  const root = document.getElementById('drills');
+  const open = D.drills.filter(d => d.open).sort((a, b) => a.added.localeCompare(b.added));
+  if (!open.length) root.append(h('li', { class: 'empty-note' }, 'No open drills.'));
+  open.forEach(d => {
+    const age = /^\d{4}-\d{2}-\d{2}$/.test(d.added) ? dayDiff(TODAY, pd(d.added)) : null;
+    root.append(h('li', {},
+      h('div', {}, link(d.name, d.link)),
+      h('div', { class: 'meta' }, h('span', {}, d.pattern), h('span', {}, d.type), age != null && h('span', {}, `open ${plural(age, 'day')}`),
+        d.solvedOn && flag('good', '✓', `card solved ${d.solvedOn}, row still Open`)),
+      d.detail && h('div', { class: 'detail' }, d.detail)));
+  });
+}
+
+document.getElementById('footer').append('Read-only view of notes/REVIEW.md, the active sheet, notes/TIME-LOG.md and notes/GAP-DRILLS.md. Refresh with ', h('code', {}, 'python3 dashboard/build.py'), '. Due dates are computed when the page opens.');
+
+// ---------- tooltip ----------
+{
+  const tip = document.getElementById('tip');
+  document.addEventListener('mousemove', e => {
+    const t = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.textContent = t.dataset.tip;
+    tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 8) + 'px';
+    tip.style.top = Math.min(e.clientY + 14, innerHeight - r.height - 8) + 'px';
+  });
+}
+</script>
+</body>
+</html>

@@ -34,5 +34,5 @@ precision entirely.
 
 **How to apply:** At `/review-dsa` rating time, ask "was this fixed on the first prompt?" before
 asking "was this syntax?". Applies to Snippet and Full modes. Relates to
-[[coaching-socratic-code-review]] (Sam derives complexity/edge cases himself),
+[[coaching-socratic-code-review]] (Sam derives complexity himself),
 [[coaching-hint-discipline]], and [[dsa-progress]].

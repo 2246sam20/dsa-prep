@@ -210,6 +210,78 @@ while (!pq.isEmpty()) {
 
 ⚠️ Watch out: `if (cost > dist[node]) continue` — the heap may have stale entries from before we found a shorter path. This single line prevents reprocessing them. Without it, Dijkstra is wrong.
 
+### Variant — Hop-Limited Shortest Path (at most K stops → BFS by levels)
+# Use when: path length is capped (e.g. Cheapest Flights Within K Stops). k stops = k+1 edges.
+# Plain Dijkstra FAILS: a cheap many-stop path settles a node first and prunes the pricier
+# FEWER-stop path that may be the only legal one. Explore in edge-count order instead.
+# Card: cheapest-flights-within-k-stops-solved.md
+
+```cpp
+vector<vector<pair<int,int>>> adj(n);            // {nbr, wt}; directed
+for (auto& f : flights) adj[f[0]].push_back({f[1], f[2]});
+
+vector<int> dist(n, INT_MAX);
+dist[src] = 0;
+queue<tuple<int,int,int>> q;                     // {edges used, cost, node}
+q.push({0, 0, src});
+
+while (!q.empty()) {
+    auto [steps, d, u] = q.front(); q.pop();
+    if (steps == maxEdges) continue;             // maxEdges = k + 1
+    for (auto [v, w] : adj[u]) {
+        if (d + w < dist[v]) {                   // prune on push only
+            dist[v] = d + w;
+            q.push({steps + 1, d + w, v});
+        }
+    }
+}
+return dist[dst] == INT_MAX ? -1 : dist[dst];    // drain queue first
+```
+
+⚠️ Watch out — the OPPOSITE of standard Dijkstra:
+- NO `if (d > dist[u]) continue` on pop — a costlier entry may have fewer stops.
+- Entry carries its OWN cost `d`; never read `dist[u]` on pop (it may come from a longer path).
+- Don't return on first pop of `dst` — FIFO pops by stops, not price. Drain, then read `dist[dst]`.
+- Plain FIFO queue suffices: every push = stops + 1 → level order. Time O(k·E), not O(V+E).
+
+### Variant — Bottleneck Path (cost = MAX edge on path, not SUM)
+# Use when: path cost is its single worst step (e.g. Path With Minimum Effort, grid heights).
+# Dijkstra still works: max(d, w) never decreases along a path, so "first pop is final" holds.
+# One-line change from standard: `d + w` → `max(d, w)`. Implicit grid graph, no adj list.
+# Card: path-with-minimum-effort-solved.md
+
+```cpp
+using ti = tuple<int,int,int>;
+int n = g.size(), m = g[0].size();
+vector<pair<int,int>> dirs = {{0,1},{1,0},{-1,0},{0,-1}};
+vector<vector<int>> effort(n, vector<int>(m, INT_MAX));
+priority_queue<ti, vector<ti>, greater<ti>> pq;   // {effort, x, y}
+pq.push({0, 0, 0});
+effort[0][0] = 0;
+while (!pq.empty()) {
+    auto [d, x, y] = pq.top(); pq.pop();
+    if (d > effort[x][y]) continue;               // stale entry
+    if (x == n-1 && y == m-1) return d;
+    for (auto& [dx, dy] : dirs) {
+        int nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= n || ny >= m) continue;
+        int nd = max(d, abs(g[x][y] - g[nx][ny])); // MAX, not +
+        if (nd < effort[nx][ny]) {
+            effort[nx][ny] = nd;
+            pq.push({nd, nx, ny});
+        }
+    }
+}
+return -1;
+```
+
+⚠️ Watch out:
+- Cost is `max(d, edge)`, NOT `d + edge`.
+- Build `nd` from the POPPED `d`, not from `effort[x][y]`.
+- Stale-pop skip is back (unlike hop-limited) — optional for correctness, saves rework.
+- Time O(nm log nm): pushes ≤ edges ≈ 4nm; each costs log(nm). Equivalent to O(E log V).
+- Alternatives: binary search on effort + BFS, or Union-Find over edges sorted by weight.
+
 ---
 
 ## ── UNION-FIND ──────────────────────────────────────────────────────────────
@@ -327,7 +399,6 @@ record PointCost(int node, int cost) {}
 ### Variant — Virtual Node (well + pipe problems)
 # Use when: some nodes can self-source (e.g. build a well) AND connect via edges (pipes).
 # Trick: add virtual node 0 → every real node with cost = self-source cost. Run Prim's from 0.
-# Card: optimize-water-distribution-solved.md
 
 ```java
 // add virtual node 0 connected to each house via well cost
@@ -353,27 +424,3 @@ minHeap.offer(new int[]{0, 0});
 ║ Raw edges only, no synthetic edges       ║ Keep it — graph may be disconnected                ║
 ║ Problem says "return -1 if impossible"   ║ Keep it — that IS the impossible case              ║
 ╚══════════════════════════════════════════╩════════════════════════════════════════════════════╝
-
----
-
-## Your Recurring Mistakes — Group 4
-- **Graph setup**: forgetting both directions for undirected graphs
-- **DFS**: marking visited AFTER recursing instead of before
-- **Cycle directed**: not resetting `recStack[node] = false` on backtrack
-- **Topological sort**: not checking `order.size() == n` for cycle detection
-- **Dijkstra**: missing `if (cost > dist[node]) continue` stale entry guard
-- **Union-Find**: not using path compression — find becomes O(n) instead of O(α(n))
-- **Prim's / Dijkstra**: forgetting `if (inMST[node]) continue` / stale check
-
----
-
-## Solved Card Examples
-- DFS / BFS: `number-of-islands-solved.md` · `clone-graph-solved.md`
-- Cycle + Components: `graph-valid-tree-solved.md` · `number-of-connected-components-solved.md`
-- Topological Sort: `course-schedule-solved.md`
-- Bipartite: `is-graph-bipartite-solved.md` · `possible-bipartition-solved.md`
-- Dijkstra: `dijkstras-shortest-path-solved.md`
-- Union-Find: `redundant-connection-solved.md`
-- MST Prim's Virtual Node: `optimize-water-distribution-solved.md`
-- BFS shortest path: `word-ladder-solved.md`
-- Multi-source: `pacific-atlantic-water-flow-solved.md` · `surrounded-regions-solved.md`

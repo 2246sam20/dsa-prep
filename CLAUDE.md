@@ -121,5 +121,7 @@ devices (index: @memory/MEMORY.md). Load these each session:
 @memory/coaching-hint-discipline.md
 @memory/coaching-socratic-code-review.md
 @memory/dsa-progress.md
+@memory/review-scoring-weights.md
 @memory/interview-mode-roadmap.md
 @memory/git-tag-convention.md
+@memory/session-naming-convention.md

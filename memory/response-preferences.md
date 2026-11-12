@@ -20,6 +20,9 @@ Sam's standing preferences for how I work in this repo:
    any memory write *I* initiate on my own, which is the case Sam actually objected to.
 3. **Use the concise-output skill by default** (`mcpmarket-me:concise-output`) — signal over noise, no preambles/meta-commentary, bullets over prose. Sam can toggle it off/on at any time; honor the toggle.
 4. **Keep responses readable** — headers, short bullets, short lines. Concise ≠ cramped.
+5. **Cheatsheet-variant prompts carry a recommendation (added 2026-10-16).** Whenever I ask
+   whether to add a variant to a cheatsheet (post-solve step 4, "⚠️ New variant detected"), include
+   one line: `Recommend: Yes/No — <why>`. Honest verdict, downsides named (see [[honest-evaluation-preference]]).
 
 **Why:** Sam found earlier responses too long/dense and wants to review plans before edits land.
 He specifically flagged (2026-08-02) that I edited a memory file directly without outlining/confirming

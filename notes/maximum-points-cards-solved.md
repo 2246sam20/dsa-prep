@@ -7,10 +7,10 @@ Pattern Tag: sliding-window
 Time Spent: 21 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-08-09
-- Last Rating: —
-- Review Count: 0
+- Stage: 4
+- Review Date: 2026-11-13
+- Last Rating: Strong
+- Review Count: 2
 - Graduated: No
 
 ---
