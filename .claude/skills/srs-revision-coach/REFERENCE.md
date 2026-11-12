@@ -1,9 +1,24 @@
 # SRS Revision Coach — Mode Execution Reference
 
+## Recognition Check — runs first in every mode
+Purpose: practise spotting the pattern cold, before anything names it.
+1. Show problem name and problem link only. No tag, no cheatsheet line, no card.
+2. Ask once: "Before recall — which pattern, what in the statement gives it away, and what is it easy to confuse with?"
+3. Record the answer as given. Do not confirm, correct, or react — carry straight on with the mode's steps.
+   "skip" → counts as ❌ for recognition only; continue with the mode.
+4. Judge it when the card is revealed: ✅ if the pattern matches the card's root Pattern Tag, ❌ otherwise.
+5. Recognition is tracked separately. It never changes the SRS rating, stage, or review date.
+6. Card update (same write as the SRS fields):
+   - Card has no `## Recognition` section → add it directly above `## Core Insight`, with the two lines from
+     @templates/dsa-pattern-card.md, filled from Sam's own answer. If his answer was wrong or incomplete, write the
+     correct cue and record his wrong guess under "Confusable with".
+   - Card already has the section → leave it, unless he named a wrong pattern: then append that pattern to
+     "Confusable with", with the detail in the problem that rules it out.
+
 ## Full Mode — Step by Step
 1. Read `Problem Link:` field from the card before showing anything.
-2. Cheatsheet Prime: look up card's Pattern Tag in `@notes/cheatsheets/cheatsheet-index.md`, output one line: `📖 [tag] → [file] § [section]`. Full mode only — skip for Snippet/Blitz.
-3. Show problem name and problem link only. No tag, no card yet.
+2. Run the Recognition Check (above) — it shows problem name and problem link only. No tag, no card yet.
+3. Cheatsheet Prime: look up card's Pattern Tag in `@notes/cheatsheets/cheatsheet-index.md`, output one line: `📖 [tag] → [file] § [section]`. Full mode only — skip for Snippet/Blitz. Always after the Recognition Check, never before — this line names the tag.
 4. Wait for recall attempt.
 5. "hint" → one nudge, direction only, no algorithm name.
 6. "blank" / "timeout" / "no clue" → mark Blank, show card immediately, move on.
@@ -12,7 +27,7 @@
 
 ## Snippet Mode — Step by Step
 Snippet = boilerplate as comments + full code only for tricky parts.
-1. Show problem name and problem link only. No tag, nothing else.
+1. Run the Recognition Check (above) — it shows problem name and problem link only. No tag, nothing else.
 2. Prompt: "Write comments for parts you know cold + full code for parts you think are tricky."
 3. "blank" / "timeout" / "no clue" → mark Blank, show full card, move on.
 4. After attempt:
@@ -28,7 +43,7 @@ Snippet = boilerplate as comments + full code only for tricky parts.
    - Complete and correct → rate immediately and move on.
 
 ## Blitz Mode — Step by Step
-1. Show problem name and problem link. Then: "Problem: [name] — [tag] · Core insight in one sentence: ___?"
+1. Run the Recognition Check (above) first — the next line names the tag. Then: "Problem: [name] — [tag] · Core insight in one sentence: ___?"
 2. "yes" → follow up: "Time and space?" — correct → Strong, next problem instantly; wrong → Okay.
 3. "no" → show core insight from card, Blank, move on.
 4. No pseudocode, no discussion.

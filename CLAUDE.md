@@ -13,6 +13,8 @@ Revision and SRS logic are handled separately via /review-dsa — never mix the 
 ## Daily Rhythm
 1. New problem first (30-40 min) — use `/start` to find what's next
 2. Reviews after — `/review-dsa` handles up to 5, no more
+3. Review debt overrides 1: if more than 10 cards are due, it's a review-only day — `/start` sends me to
+   `/review-dsa` instead of a new problem (I can say "new anyway" to override)
 
 ## Problem Bank
 New/unseen problems come from curated sheets in @notes/sheets/, NOT from memory.

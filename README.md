@@ -59,6 +59,7 @@ Then `/start` picks a first problem for you.
 ```
 
 New problem first. Reviews after. Never mix.
+Exception: with more than 10 cards due, `/start` calls a review-only day until the queue is back to 10 or fewer.
 
 ---
 
@@ -74,6 +75,8 @@ New problem first. Reviews after. Never mix.
 ║ /status        ║ Stage distribution + what's overdue                          ║
 ║ /sheet [id]    ║ Show or switch the active problem-bank sheet                 ║
 ║ /lang [lang]   ║ Show or switch the coach's coding language                   ║
+║ /classify      ║ Pattern-recognition drill: name the pattern, no solving      ║
+║ /complexity    ║ Complexity drill on solved cards; logs misses as drills      ║
 ║ /dashboard     ║ Rebuild the progress dashboard (add `open` to view it)       ║
 ║ /commands      ║ List all commands with one-line descriptions                 ║
 ╚════════════════╩══════════════════════════════════════════════════════════════╝

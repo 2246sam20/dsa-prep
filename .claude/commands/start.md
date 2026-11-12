@@ -24,6 +24,15 @@ For SOLVED problems, fetch the link from the solved note file (grep "Problem Lin
 For SUGGESTED (unseen) problems, use the link in the active sheet.
 Never announce a problem without its link.
 
+## Check 0 — Review Debt?
+Count the rows in REVIEW.md whose Review Date is today or earlier and whose Graduated is not Yes.
+If the count is **more than 10** → today is a review-only day. Do not suggest a new problem.
+Announce: "Review debt: [N] cards due (oldest [date]). Review-only day — run /review-dsa. New problems resume once 10 or fewer are due."
+Show the 5 most overdue as a table: Problem | Stage | Due | Link.
+A second /review-dsa session the same day is allowed on a review-only day (each still capped at 5).
+Override: if I reply "new anyway", skip this check and continue with Checks 1–3.
+If the count is 10 or fewer, say nothing about it and continue.
+
 ## Check 1 — Pattern Lock Sprint Active?
 Find any Stage 1 or Stage 2 problem whose Review Date is today or overdue.
 If found → show a table with columns: Problem | Stage | Due | Link

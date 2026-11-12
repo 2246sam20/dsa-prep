@@ -23,6 +23,10 @@ Time Spent: [MM min — wall-clock approx · target NN min · ✅ under / ⚠️
 # Real World Analogy
 - Any real world analogy which you used to explain the problem
 
+## Recognition
+- Recognition cue: the exact phrase or constraint in the problem statement that points to this pattern (quote it).
+- Confusable with: the nearest wrong pattern, and the one detail in the problem that rules it out.
+
 ## Core Insight
 One sentence — the "aha" that unlocks this problem.
 

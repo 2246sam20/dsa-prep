@@ -4,9 +4,11 @@ Also load @memory/review-scoring-weights.md — it sets how errors are weighted 
 Then run a revision session over @notes/ using this flow:
 
 ## Step 1 — Setup
-Ask: "Done a new problem today? (Recommended: do one first before reviews.)"
-Ask: "How much time do you have? (minutes)"
 Read @notes/REVIEW.md and @notes/GAP-DRILLS.md.
+Count the cards due today or earlier (Graduated not Yes).
+- More than 10 due → review-only day (see Check 0 in /start). Say "Review-only day — [N] due." and skip the new-problem question.
+- Otherwise ask: "Done a new problem today? (Recommended: do one first before reviews.)"
+Ask: "How much time do you have? (minutes)"
 If GAP-DRILLS.md has open gaps, show them before the session plan so the user is aware.
   - For each open gap, grep the relevant solved note file(s) for "Problem Link" and include the URL in the gap table.
   - Column order: Pattern | Type | Drill | Problem Link | Status
@@ -42,13 +44,16 @@ Ask: "Ready? Starting with #1."
 Load card from @notes/[file]-solved.md before starting each problem.
 Run mode per @.claude/skills/srs-revision-coach/REFERENCE.md — follow mode steps exactly.
 Mode determines: what to show, when to show it, how to rate, when to move on.
+Every mode opens with the Recognition Check (REFERENCE.md): pattern + cue + confusable-with, asked before any tag
+is shown. It is scored separately and never changes the SRS rating.
 
 After every problem output:
 ```
 Rating: [✅/🟡/🔴/❌]
+Recognition: [✅/❌] — said: ... · card: ...
 ✅ Got: ...  ❌ Missed: ...
 Next review: YYYY-MM-DD (Stage X → Y)
-Update @notes/[file]-solved.md: Stage / Review Date / Last Rating / Review Count
+Update @notes/[file]-solved.md: Stage / Review Date / Last Rating / Review Count / Recognition section (add if missing)
 Update @notes/REVIEW.md: same row
 📄 Card: @notes/[file].md — say "move on" to continue.
 ```
@@ -69,6 +74,7 @@ Always show at the end:
 📊 Session Summary
 ✅ Strong: ...  🟡 Okay: ...  🔴 Weak: ...  ❌ Blank: ...
 🎓 Graduated: ...
+🔎 Recognition: N/M correct — missed: [problem (said X, was Y)] ...
 Weakest pattern this week: ...
 Next session: YYYY-MM-DD — N problems due
 ```
