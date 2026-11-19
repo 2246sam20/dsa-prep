@@ -29,7 +29,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 2 | Two Sum II - Input Array Is Sorted | Medium | https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/ | [ ] |
 | 3 | 3Sum | Medium | https://leetcode.com/problems/3sum/ | [ ] |
 | 4 | Container With Most Water | Medium | https://leetcode.com/problems/container-with-most-water/ | [ ] |
-| 5 | Trapping Rain Water | Hard | https://leetcode.com/problems/trapping-rain-water/ | [ ] |
+| 5 | Trapping Rain Water | Hard | https://leetcode.com/problems/trapping-rain-water/ | [x] |
 
 ## Sliding Window — Tag: `sliding-window`
 | # | Problem | Diff | LeetCode | Done |
@@ -50,7 +50,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 4 | Generate Parentheses | Medium | https://leetcode.com/problems/generate-parentheses/ | [x] |
 | 5 | Daily Temperatures | Medium | https://leetcode.com/problems/daily-temperatures/ | [ ] |
 | 6 | Car Fleet | Medium | https://leetcode.com/problems/car-fleet/ | [ ] |
-| 7 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [ ] |
+| 7 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [x] |
 
 ## Binary Search — Tag: `binary-search`
 | # | Problem | Diff | LeetCode | Done |

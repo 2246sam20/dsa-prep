@@ -5,16 +5,20 @@ Pattern Tag: backtracking / subsets-take-skip
 Time Spent: 20 min — self-reported (wall-clock 49) · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-07
+- Stage: 4
+- Review Date: 2026-11-28
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---
 
 # Real World Analogy
 Packing for a trip with n items on the bed: for each item you decide "in the bag" or "stays home". Every complete set of decisions is one possible packing list, and there are 2ⁿ of them.
+
+## Recognition
+- Recognition cue: "find all subsets" — the statement asks to LIST every subset (the power set), not count or optimize; n ≤ 10 fits the 2ⁿ budget.
+- Confusable with: DP (not named in the 2026-11-13 review) — DP counts or optimizes over overlapping subproblems; here every subset must be output, so there is nothing to cache.
 
 ## Core Insight
 Every subset is one sequence of n independent take/skip decisions, so the recursion tree has 2ⁿ leaves and each leaf IS one subset. Record `path` only at the leaf.

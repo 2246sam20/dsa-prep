@@ -5,16 +5,20 @@ Pattern Tag: dijkstra / broadcast-time-max-dist
 Time Spent: 34 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-07
+- Stage: 4
+- Review Date: 2026-11-28
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---
 
 # Real World Analogy
 An alert is broadcast from one office and forwarded over one-way phone lines, each with its own delay. Everyone gets it by the fastest chain of calls, and the *last* person to hear sets when "everyone knows."
+
+## Recognition
+- Recognition cue: "directed edges times[i] = (ui, vi, wi)" and the minimum time for ALL nodes to receive a signal from `k` — weighted edges plus a shortest-time question from one source.
+- Confusable with: BFS (not named in the 2026-11-13 review) — BFS finds fewest hops, but edge weights differ, so fewest hops ≠ least time.
 
 ## Core Insight
 Every server's arrival time is its shortest distance from `k`, and the answer is the max of those distances (or -1 if any server is unreachable).

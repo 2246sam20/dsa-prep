@@ -5,10 +5,10 @@ Pattern Tag: intervals / greedy-sort-by-end
 Time Spent: 38 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 1
-- Review Date: 2026-11-13
-- Last Rating: —
-- Review Count: 0
+- Stage: 2
+- Review Date: 2026-11-21
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

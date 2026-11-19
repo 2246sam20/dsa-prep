@@ -5,10 +5,10 @@ Pattern Tag: dijkstra / bottleneck-max-edge
 Time Spent: 33 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-07
-- Last Rating: —
-- Review Count: 0
+- Stage: 3
+- Review Date: 2026-11-18
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

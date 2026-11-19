@@ -27,26 +27,29 @@
 | maximum-width-of-binary-tree-solved.md | Maximum Width of Binary Tree | bfs / level-order-index | 4 | 2026-11-14 | Strong | 2 | No |
 | minimum-knight-moves-solved.md | Minimum Knight Moves | bfs / shortest-path-implicit-graph | 4 | 2026-11-26 | Strong | 4 | No |
 | path-sum-ii-solved.md | Path Sum II | tree-dfs / backtracking-path | 4 | 2026-11-24 | Strong | 2 | No |
-| subsets-solved.md | Subsets | backtracking / subsets-take-skip | 3 | 2026-11-07 | Strong | 2 | No |
+| subsets-solved.md | Subsets | backtracking / subsets-take-skip | 4 | 2026-11-28 | Strong | 3 | No |
 | course-schedule-solved.md | Course Schedule | graph-bfs / topological-sort-kahn | 3 | 2026-11-19 | Okay | 2 | No |
 | palindrome-linked-list-solved.md | Palindrome Linked List | linked-list / reverse-half | 4 | 2026-11-25 | Strong | 2 | No |
-| word-search-solved.md | Word Search | backtracking / grid-search | 2 | 2026-11-13 | Strong | 3 | No |
+| word-search-solved.md | Word Search | backtracking / grid-search | 3 | 2026-11-24 | Strong | 4 | No |
 | decode-ways-solved.md | Decode Ways | dp-1d / count-ways-last-piece | 3 | 2026-11-14 | Strong | 2 | No |
-| unique-paths-solved.md | Unique Paths | dp-2d / grid-paths-count | 3 | 2026-11-05 | Strong | 1 | No |
+| unique-paths-solved.md | Unique Paths | dp-2d / grid-paths-count | 3 | 2026-11-23 | Okay | 2 | No |
 | valid-triangle-number-solved.md | Valid Triangle Number | two-pointer / fix-largest-count-pairs | 3 | 2026-11-14 | Strong | 2 | No |
-| search-in-rotated-sorted-array-solved.md | Search in Rotated Sorted Array | binary-search / rotated-array | 3 | 2026-11-05 | Strong | 1 | No |
-| network-delay-time-solved.md | Network Delay Time | dijkstra / broadcast-time-max-dist | 3 | 2026-11-07 | Strong | 1 | No |
-| cheapest-flights-within-k-stops-solved.md | Cheapest Flights Within K Stops | dijkstra / k-stops-bfs-levels | 2 | 2026-11-12 | Strong | 3 | No |
+| search-in-rotated-sorted-array-solved.md | Search in Rotated Sorted Array | binary-search / rotated-array | 4 | 2026-11-28 | Strong | 2 | No |
+| network-delay-time-solved.md | Network Delay Time | dijkstra / broadcast-time-max-dist | 4 | 2026-11-28 | Strong | 2 | No |
+| cheapest-flights-within-k-stops-solved.md | Cheapest Flights Within K Stops | dijkstra / k-stops-bfs-levels | 2 | 2026-11-22 | Okay | 4 | No |
 | maximal-square-solved.md | Maximal Square | dp-2d / largest-square-bottom-right | 3 | 2026-11-11 | Strong | 1 | No |
 | longest-increasing-subsequence-solved.md | Longest Increasing Subsequence | dp-2d / take-skip-prev-index | 3 | 2026-11-11 | Strong | 1 | No |
-| generate-parentheses-solved.md | Generate Parentheses | backtracking / constraint-pruned-build | 2 | 2026-11-13 | Strong | 2 | No |
-| word-break-solved.md | Word Break | dp-1d / partition-dict-existence | 2 | 2026-11-09 | Okay | 1 | No |
+| generate-parentheses-solved.md | Generate Parentheses | backtracking / constraint-pruned-build | 3 | 2026-11-24 | Strong | 3 | No |
+| word-break-solved.md | Word Break | dp-1d / partition-dict-existence | 2 | 2026-11-18 | Okay | 2 | No |
 | split-array-largest-sum-solved.md | Split Array Largest Sum | binary-search / search-on-answer-greedy-pack | 3 | 2026-11-11 | Strong | 1 | No |
-| path-with-minimum-effort-solved.md | Path With Minimum Effort | dijkstra / bottleneck-max-edge | 2 | 2026-11-07 | — | 0 | No |
-| best-time-to-buy-and-sell-stock-solved.md | Best Time to Buy and Sell Stock | greedy / running-min | 2 | 2026-11-07 | — | 0 | No |
-| maximum-profit-in-job-scheduling-solved.md | Maximum Profit in Job Scheduling | dp-2d / take-skip-prev-index-sorted-intervals | 1 | 2026-11-12 | Okay | 1 | No |
-| subset-sum-equals-target-solved.md | Subset Sum Equals Target | dp-2d / subset-sum-take-skip-target | 2 | 2026-11-08 | — | 0 | No |
-| longest-common-subsequence-solved.md | Longest Common Subsequence | dp-2d / two-string-match-skip-lcs | 2 | 2026-11-10 | — | 0 | No |
-| longest-repeating-character-replacement-solved.md | Longest Repeating Character Replacement | sliding-window / non-shrinking-window-max-freq | 2 | 2026-11-11 | — | 0 | No |
+| path-with-minimum-effort-solved.md | Path With Minimum Effort | dijkstra / bottleneck-max-edge | 3 | 2026-11-18 | Strong | 1 | No |
+| best-time-to-buy-and-sell-stock-solved.md | Best Time to Buy and Sell Stock | greedy / running-min | 3 | 2026-11-20 | Strong | 1 | No |
+| maximum-profit-in-job-scheduling-solved.md | Maximum Profit in Job Scheduling | dp-2d / take-skip-prev-index-sorted-intervals | 2 | 2026-11-21 | Strong | 2 | No |
+| subset-sum-equals-target-solved.md | Subset Sum Equals Target | dp-2d / subset-sum-take-skip-target | 3 | 2026-11-20 | Strong | 1 | No |
+| longest-common-subsequence-solved.md | Longest Common Subsequence | dp-2d / two-string-match-skip-lcs | 3 | 2026-11-20 | Strong | 1 | No |
+| longest-repeating-character-replacement-solved.md | Longest Repeating Character Replacement | sliding-window / non-shrinking-window-max-freq | 3 | 2026-11-20 | Strong | 1 | No |
 | count-subsets-with-sum-k-solved.md | Count Subsets with Sum K | dp-2d / count-subsets-take-skip-target | 2 | 2026-11-14 | — | 0 | No |
-| non-overlapping-intervals-solved.md | Non-Overlapping Intervals | intervals / greedy-sort-by-end | 1 | 2026-11-13 | — | 0 | No |
+| non-overlapping-intervals-solved.md | Non-Overlapping Intervals | intervals / greedy-sort-by-end | 2 | 2026-11-21 | Strong | 1 | No |
+| employee-free-time-solved.md | Employee Free Time | intervals / merge-then-gap | 2 | 2026-11-21 | — | 0 | No |
+| trapping-rain-water-solved.md | Trapping Rain Water | two-pointer / running-max-smaller-side | 1 | 2026-11-20 | — | 0 | No |
+| largest-rectangle-in-histogram-solved.md | Largest Rectangle in Histogram | monotonic-stack / prev-next-smaller-boundaries | 1 | 2026-11-20 | — | 0 | No |

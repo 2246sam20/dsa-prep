@@ -5,10 +5,10 @@ Pattern Tag: greedy / running-min
 Time Spent: 15 min (focus time given by user; wall-clock 166 min was idle) · target 15 min · ✅ under
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-07
-- Last Rating: —
-- Review Count: 0
+- Stage: 3
+- Review Date: 2026-11-20
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

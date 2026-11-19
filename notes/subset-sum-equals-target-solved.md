@@ -1,14 +1,14 @@
 # Subset Sum Equals Target — Medium
-Problem Link: https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1
+Problem Link: https://takeuforward.org/practice/dsa/subset-sum-equals-to-target (GFG: https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1)
 Solved Date: 2026-11-05
 Pattern Tag: dp-2d / subset-sum-take-skip-target
 Time Spent: 30 min — user-stated · target 30 min · ✅ at limit (wall-clock 107 min, mostly idle)
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-08
-- Last Rating: —
-- Review Count: 0
+- Stage: 3
+- Review Date: 2026-11-20
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

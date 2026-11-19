@@ -5,10 +5,10 @@ Pattern Tag: dp-2d / take-skip-prev-index-sorted-intervals
 Time Spent: 27 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 1
-- Review Date: 2026-11-12
-- Last Rating: Okay
-- Review Count: 1
+- Stage: 2
+- Review Date: 2026-11-21
+- Last Rating: Strong
+- Review Count: 2
 - Graduated: No
 
 ---

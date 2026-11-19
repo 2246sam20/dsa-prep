@@ -6,15 +6,19 @@ Time Spent: 14 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
 - Stage: 3
-- Review Date: 2026-11-05
-- Last Rating: Strong
-- Review Count: 1
+- Review Date: 2026-11-23
+- Last Rating: Okay
+- Review Count: 2
 - Graduated: No
 
 ---
 
 # Real World Analogy
 Walking a city grid from the NW corner to the SE corner, east or south only. Every intersection is entered from the street to its north or its west, so the routes into it are the routes into those two neighbours added together.
+
+## Recognition
+- Recognition cue: "2d grid, total no of ways" — a grid where each cell is entered from a fixed set of neighbours and the question asks for a COUNT of paths.
+- Confusable with: backtracking / path enumeration (not named in the 2026-11-13 review) — only the count is asked, not the paths, and routes share cells, so cache `f(i,j)` instead of enumerating.
 
 ## Core Insight
 Every cell is reachable only from above or from the left, so `f(i,j) = f(i-1,j) + f(i,j-1)`; the first row and first column have exactly one path each.

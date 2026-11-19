@@ -7,10 +7,10 @@ Pattern Tag: backtracking / constraint-pruned-build
 Time Spent: 30 min — wall-clock approx · target 30 min · ✅ at target
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-13
+- Stage: 3
+- Review Date: 2026-11-24
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---

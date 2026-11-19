@@ -7,10 +7,10 @@ Pattern Tag: backtracking / grid-search
 Time Spent: 47 min — wall-clock · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-13
+- Stage: 3
+- Review Date: 2026-11-24
 - Last Rating: Strong
-- Review Count: 3
+- Review Count: 4
 - Graduated: No
 
 ---

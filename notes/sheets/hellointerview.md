@@ -18,7 +18,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 4 | Triangle Numbers | Medium | https://leetcode.com/problems/valid-triangle-number/ | [x] |
 | 5 | Move Zeroes | Easy | https://leetcode.com/problems/move-zeroes/ | [ ] |
 | 6 | Sort Colors | Medium | https://leetcode.com/problems/sort-colors/ | [ ] |
-| 7 | Trapping Rain Water | Hard | https://leetcode.com/problems/trapping-rain-water/ | [ ] |
+| 7 | Trapping Rain Water | Hard | https://leetcode.com/problems/trapping-rain-water/ | [x] |
 
 ## Sliding Window — Tag: `sliding-window`
 | # | Problem | Diff | Link | Done |
@@ -36,7 +36,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 2 | Insert Interval | Medium | https://leetcode.com/problems/insert-interval/ | [x] |
 | 3 | Non-Overlapping Intervals | Medium | https://leetcode.com/problems/non-overlapping-intervals/ | [x] |
 | 4 | Merge Intervals | Medium | https://leetcode.com/problems/merge-intervals/ | [ ] |
-| 5 | Employee Free Time | Hard | https://leetcode.com/problems/employee-free-time/ 🔒 | [ ] |
+| 5 | Employee Free Time | Hard | https://leetcode.com/problems/employee-free-time/ 🔒 | [x] |
 
 ## Stack — Tag: `stack` / `monotonic-stack`
 | # | Problem | Diff | Link | Done |
@@ -45,7 +45,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 2 | Decode String | Medium | https://leetcode.com/problems/decode-string/ | [ ] |
 | 3 | Longest Valid Parentheses | Hard | https://leetcode.com/problems/longest-valid-parentheses/ | [ ] |
 | 4 | Daily Temperatures | Medium | https://leetcode.com/problems/daily-temperatures/ | [x] |
-| 5 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [ ] |
+| 5 | Largest Rectangle in Histogram | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/ | [x] |
 
 ## Linked List — Tag: `linked-list`
 | # | Problem | Diff | Link | Done |

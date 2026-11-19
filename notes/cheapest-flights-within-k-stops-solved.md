@@ -6,9 +6,9 @@ Time Spent: 62 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
 - Stage: 2
-- Review Date: 2026-11-12
-- Last Rating: Strong
-- Review Count: 3
+- Review Date: 2026-11-22
+- Last Rating: Okay
+- Review Count: 4
 - Graduated: No
 
 ---

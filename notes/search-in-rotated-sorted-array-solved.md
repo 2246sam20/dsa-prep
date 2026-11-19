@@ -7,16 +7,20 @@ Pattern Tag: binary-search / rotated-array
 Time Spent: 17 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-05
+- Stage: 4
+- Review Date: 2026-11-28
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---
 
 # Real World Analogy
 - A sorted phone book that was cut at one page and the two parts swapped. Open to any page: on one side of your thumb the names are still in A→Z order, so you can tell instantly whether your name falls inside that side. If not, it must be on the other side.
+
+## Recognition
+- Recognition cue: "rotated sorted array" + search for a target in O(log n) — sorted in two pieces, not one.
+- Confusable with: plain binary search (not named in the 2026-11-13 review) — a single `nums[mid]` vs `target` comparison can't pick a side because the array is only piecewise sorted; one half is always sorted, so test the target against that half.
 
 ## Core Insight
 Whatever `mid` you pick, at least one of `[lo..mid]` / `[mid..hi]` is fully sorted — range-check the target against that sorted half to decide which half to discard.

@@ -48,3 +48,6 @@
 | 2026-11-08 | Longest Repeating Character Replacement | Medium | 30 | 33 min (wall-clock) | ⚠️ |
 | 2026-11-11 | Count Subsets with Sum K | Medium | 30 | 36 min (wall-clock) | ⚠️ |
 | 2026-11-12 | Non-Overlapping Intervals | Medium | 30 | 38 min (wall-clock) | ⚠️ |
+| 2026-11-18 | Employee Free Time | Hard | 45 | 20 min (wall-clock) | ✅ |
+| 2026-11-19 | Trapping Rain Water | Hard | 45 | 50 min (self-reported focus) | ⚠️ |
+| 2026-11-19 | Largest Rectangle in Histogram | Hard | 45 | 55 min (wall-clock) | ⚠️ |
