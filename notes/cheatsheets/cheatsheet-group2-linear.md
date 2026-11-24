@@ -219,9 +219,27 @@ for (int num : nums) {
     if (heap.size() > k) heap.poll();    // remove largest → keeps K smallest
 }
 
-// Merge K sorted lists / arrays — heap of (value, list index, element index)
+// Merge K sorted lists / arrays — arrays: heap of (value, list index, element index)
 PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
 // push first element of each list, then poll + push next from same list
+
+// Merge K sorted LINKED lists (C++, node-pointer variant) — heap holds one head per list
+// Card: merge-k-sorted-lists-solved.md · O(N log k) time, O(k) space
+ListNode* mergeKLists(vector<ListNode*>& lists) {
+    auto cmp = [](ListNode* a, ListNode* b) { return a->val > b->val; };  // min-heap on val
+    priority_queue<ListNode*, vector<ListNode*>, decltype(cmp)> pq(cmp);
+    for (ListNode* head : lists)
+        if (head) pq.push(head);                  // seed with every non-empty head
+    ListNode dummy(0);
+    ListNode* tail = &dummy;
+    while (!pq.empty()) {
+        ListNode* cur = pq.top(); pq.pop();       // smallest current front
+        if (cur->next) pq.push(cur->next);        // replace it with its successor
+        tail->next = cur;                         // relink, no copy
+        tail = cur;
+    }
+    return dummy.next;
+}
 
 // Two-heap pattern (find median)
 PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder()); // lower half

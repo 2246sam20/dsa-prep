@@ -5,10 +5,10 @@ Pattern Tag: dp-1d / count-ways-last-piece
 Time Spent: 55 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-14
+- Stage: 4
+- Review Date: 2026-12-09
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---

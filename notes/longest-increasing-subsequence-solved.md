@@ -5,10 +5,10 @@ Pattern Tag: dp-2d / take-skip-prev-index
 Time Spent: 40 min — focus time (user-reported; wall-clock not usable, session idle overnight) · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-11
+- Stage: 4
+- Review Date: 2026-12-09
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---

@@ -68,7 +68,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 1 | Kth Largest Element in an Array | Medium | https://leetcode.com/problems/kth-largest-element-in-an-array/ | [ ] |
 | 2 | K Closest Points to Origin | Medium | https://leetcode.com/problems/k-closest-points-to-origin/ | [x] |
 | 3 | Find K Closest Elements | Medium | https://leetcode.com/problems/find-k-closest-elements/ | [ ] |
-| 4 | Merge K Sorted Lists | Hard | https://leetcode.com/problems/merge-k-sorted-lists/ | [ ] |
+| 4 | Merge K Sorted Lists | Hard | https://leetcode.com/problems/merge-k-sorted-lists/ | [x] |
 
 ## Depth-First Search — Tag: `dfs` / `tree` / `graph`
 | # | Problem | Diff | Link | Done |

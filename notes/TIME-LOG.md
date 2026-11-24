@@ -51,3 +51,5 @@
 | 2026-11-18 | Employee Free Time | Hard | 45 | 20 min (wall-clock) | ✅ |
 | 2026-11-19 | Trapping Rain Water | Hard | 45 | 50 min (self-reported focus) | ⚠️ |
 | 2026-11-19 | Largest Rectangle in Histogram | Hard | 45 | 55 min (wall-clock) | ⚠️ |
+| 2026-11-19 | Meeting Rooms II | Medium | 30 | 50 min (self-reported focus) | ⚠️ |
+| 2026-11-20 | Merge K Sorted Lists | Hard | 45 | 24 min (wall-clock) | ✅ |

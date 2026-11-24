@@ -6,10 +6,10 @@ Pattern Tag: tree-dfs / bst-bounds
 Time Spent: 19 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 4
-- Review Date: 2026-11-13
+- Stage: 5
+- Review Date: 2026-12-26
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---

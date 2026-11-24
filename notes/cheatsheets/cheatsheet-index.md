@@ -18,6 +18,7 @@ sliding window, variable, fixed, anagram    → § SLIDING WINDOW
 sliding window, two ends, prefix+suffix, k   → § SLIDING WINDOW       · maximum-points-cards-solved.md
 sliding window, fixed k, distinct, freq map  → § SLIDING WINDOW       · maximum-sum-distinct-subarrays-length-k-solved.md
 intervals, merge, overlap, meeting rooms    → § INTERVALS
+min heap, end times, count rooms, peak overlap → § INTERVALS (min-heap of end times) · meeting-rooms-ii-solved.md
 intervals, min removals, non-overlapping, sort by end, greedy keep earliest end → § INTERVALS (greedy sort-by-end variant) · non-overlapping-intervals-solved.md
 treemap, ceiling, floor, firstkey           → § TREEMAP
 string, stringbuilder, char, utilities      → § UTILITIES
@@ -30,6 +31,7 @@ multi source bfs, rotting, walls gates      → § MULTI-SOURCE BFS
 bfs carry forward, inverse weight           → § QUEUE / BFS
 heap, priority queue, k largest, k smallest → § HEAP
 two heap, find median                       → § HEAP
+merge k sorted, k-way merge, heap of heads, linked lists → § HEAP (merge K sorted lists variant) · merge-k-sorted-lists-solved.md
 
 ## G3 · Trees  (group3-trees.md)
 tree dfs, preorder, inorder, postorder      → § TREE DFS

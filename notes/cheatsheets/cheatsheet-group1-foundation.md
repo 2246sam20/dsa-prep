@@ -304,14 +304,18 @@ for (int i = 1; i < intervals.length; i++) {
     else result.add(intervals[i]);
 }
 
-// Count rooms / max overlapping (heap of end times)
-PriorityQueue<Integer> endTimes = new PriorityQueue<>();
-Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
-for (int[] interval : intervals) {
-    if (!endTimes.isEmpty() && endTimes.peek() <= interval[0]) endTimes.poll();
-    endTimes.offer(interval[1]);
+// Count rooms / max overlapping (min-heap of end times) — Meeting Rooms II
+int minMeetingRooms(vector<vector<int>>& intervals) {
+    sort(intervals.begin(), intervals.end());                 // by start
+    priority_queue<int, vector<int>, greater<int>> pq;        // min-heap of end times
+    int rooms = 0;
+    for (auto& iv : intervals) {
+        while (!pq.empty() && pq.top() <= iv[0]) pq.pop();    // free rooms already ended
+        pq.push(iv[1]);                                       // occupy a room
+        rooms = max(rooms, (int)pq.size());                   // peak concurrency
+    }
+    return rooms;
 }
-return endTimes.size();   // rooms needed
 ```
 
 ⚠️ Watch out: merge end = `Math.max(current[1], next[1])` NOT just `next[1]`. A smaller interval can be fully contained inside a larger one.

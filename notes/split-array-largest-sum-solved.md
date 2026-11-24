@@ -6,10 +6,10 @@ Pattern Tag: binary-search / search-on-answer-greedy-pack
 Time Spent: 19 min — wall-clock approx · target 45 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-11
+- Stage: 4
+- Review Date: 2026-12-09
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---

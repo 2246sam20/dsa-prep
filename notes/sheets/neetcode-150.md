@@ -205,7 +205,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 2 | Merge Intervals | Medium | https://leetcode.com/problems/merge-intervals/ | [ ] |
 | 3 | Non-overlapping Intervals | Medium | https://leetcode.com/problems/non-overlapping-intervals/ | [x] |
 | 4 | Meeting Rooms 🔒 | Easy | https://leetcode.com/problems/meeting-rooms/ | [ ] |
-| 5 | Meeting Rooms II 🔒 | Medium | https://leetcode.com/problems/meeting-rooms-ii/ | [ ] |
+| 5 | Meeting Rooms II 🔒 | Medium | https://leetcode.com/problems/meeting-rooms-ii/ | [x] |
 | 6 | Minimum Interval to Include Each Query | Hard | https://leetcode.com/problems/minimum-interval-to-include-each-query/ | [ ] |
 
 ## Math & Geometry — Tag: `math` / `matrix`

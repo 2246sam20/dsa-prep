@@ -5,10 +5,10 @@ Pattern Tag: dp-2d / count-subsets-take-skip-target
 Time Spent: 36 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-14
-- Last Rating: —
-- Review Count: 0
+- Stage: 3
+- Review Date: 2026-11-29
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

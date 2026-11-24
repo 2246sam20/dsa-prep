@@ -5,10 +5,10 @@ Pattern Tag: bfs / level-order-index
 Time Spent: 47 min — wall-clock approx · target 30 min · ⚠️ over (includes ~15 min of unrelated coach-config discussion)
 
 ## SRS Tracking
-- Stage: 4
-- Review Date: 2026-11-14
+- Stage: 5
+- Review Date: 2026-12-26
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---
