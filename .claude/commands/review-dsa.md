@@ -44,16 +44,13 @@ Ask: "Ready? Starting with #1."
 Load card from @notes/[file]-solved.md before starting each problem.
 Run mode per @.claude/skills/srs-revision-coach/REFERENCE.md — follow mode steps exactly.
 Mode determines: what to show, when to show it, how to rate, when to move on.
-Every mode opens with the Recognition Check (REFERENCE.md): pattern + cue + confusable-with, asked before any tag
-is shown. It is scored separately and never changes the SRS rating.
 
 After every problem output:
 ```
 Rating: [✅/🟡/🔴/❌]
-Recognition: [✅/❌] — said: ... · card: ...
 ✅ Got: ...  ❌ Missed: ...
 Next review: YYYY-MM-DD (Stage X → Y)
-Update @notes/[file]-solved.md: Stage / Review Date / Last Rating / Review Count / Recognition section (add if missing)
+Update @notes/[file]-solved.md: Stage / Review Date / Last Rating / Review Count
 Update @notes/REVIEW.md: same row
 📄 Card: @notes/[file].md — say "move on" to continue.
 ```
@@ -74,7 +71,6 @@ Always show at the end:
 📊 Session Summary
 ✅ Strong: ...  🟡 Okay: ...  🔴 Weak: ...  ❌ Blank: ...
 🎓 Graduated: ...
-🔎 Recognition: N/M correct — missed: [problem (said X, was Y)] ...
 Weakest pattern this week: ...
 Next session: YYYY-MM-DD — N problems due
 ```
