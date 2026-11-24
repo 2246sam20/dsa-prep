@@ -5,10 +5,10 @@ Pattern Tag: dp-1d / partition-dict-existence
 Time Spent: 24 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-18
-- Last Rating: Okay
-- Review Count: 2
+- Stage: 3
+- Review Date: 2026-11-29
+- Last Rating: Strong
+- Review Count: 3
 - Graduated: No
 
 ---

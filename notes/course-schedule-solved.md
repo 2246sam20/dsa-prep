@@ -5,10 +5,10 @@ Pattern Tag: graph-bfs / topological-sort-kahn
 Time Spent: 16 min — wall-clock approx · target 30 min · ✅ under
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-19
-- Last Rating: Okay
-- Review Count: 2
+- Stage: 4
+- Review Date: 2026-12-09
+- Last Rating: Strong
+- Review Count: 3
 - Graduated: No
 
 ---

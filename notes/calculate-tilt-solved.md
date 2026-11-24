@@ -6,10 +6,10 @@ Pattern Tag: tree-dfs / post-order-global
 Time Spent: 18 min — wall-clock approx · target 15 min · ⚠️ over (~5 min of it was the post-solve debrief)
 
 ## SRS Tracking
-- Stage: 4
-- Review Date: 2026-11-14
+- Stage: 5
+- Review Date: 2026-12-26
 - Last Rating: Strong
-- Review Count: 2
+- Review Count: 3
 - Graduated: No
 
 ---
