@@ -5,10 +5,10 @@ Pattern Tag: intervals / min-heap-of-end-times
 Time Spent: 50 min — self-reported focus (77 min wall-clock) · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 1
-- Review Date: 2026-11-20
-- Last Rating: —
-- Review Count: 0
+- Stage: 2
+- Review Date: 2026-11-30
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

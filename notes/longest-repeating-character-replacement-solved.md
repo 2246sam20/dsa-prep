@@ -7,10 +7,10 @@ Pattern Tag: sliding-window / non-shrinking-window-max-freq
 Time Spent: 33 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-20
+- Stage: 4
+- Review Date: 2026-12-13
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---

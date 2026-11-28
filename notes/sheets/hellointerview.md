@@ -128,7 +128,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | # | Problem | Diff | Link | Done |
 |---|---|---|---|---|
 | 1 | Best Time to Buy and Sell Stock | Easy | https://leetcode.com/problems/best-time-to-buy-and-sell-stock/ | [x] |
-| 2 | Gas Station | Medium | https://leetcode.com/problems/gas-station/ | [ ] |
+| 2 | Gas Station | Medium | https://leetcode.com/problems/gas-station/ | [x] |
 | 3 | Jump Game | Medium | https://leetcode.com/problems/jump-game/ | [ ] |
 
 ## Trie — Tag: `trie`

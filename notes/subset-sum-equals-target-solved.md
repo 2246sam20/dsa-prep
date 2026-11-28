@@ -5,10 +5,10 @@ Pattern Tag: dp-2d / subset-sum-take-skip-target
 Time Spent: 30 min — user-stated · target 30 min · ✅ at limit (wall-clock 107 min, mostly idle)
 
 ## SRS Tracking
-- Stage: 3
-- Review Date: 2026-11-20
+- Stage: 4
+- Review Date: 2026-12-13
 - Last Rating: Strong
-- Review Count: 1
+- Review Count: 2
 - Graduated: No
 
 ---

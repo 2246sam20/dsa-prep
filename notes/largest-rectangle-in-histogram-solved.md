@@ -8,10 +8,10 @@ Pattern Tag: monotonic-stack / prev-next-smaller-boundaries
 Time Spent: 55 min — wall-clock approx · target 45 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 1
-- Review Date: 2026-11-20
-- Last Rating: —
-- Review Count: 0
+- Stage: 2
+- Review Date: 2026-11-30
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

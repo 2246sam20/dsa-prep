@@ -192,7 +192,7 @@ Active sheet: see [sheets-index.md](sheets-index.md).
 | 1 | Maximum Subarray | Medium | https://leetcode.com/problems/maximum-subarray/ | [ ] |
 | 2 | Jump Game | Medium | https://leetcode.com/problems/jump-game/ | [ ] |
 | 3 | Jump Game II | Medium | https://leetcode.com/problems/jump-game-ii/ | [ ] |
-| 4 | Gas Station | Medium | https://leetcode.com/problems/gas-station/ | [ ] |
+| 4 | Gas Station | Medium | https://leetcode.com/problems/gas-station/ | [x] |
 | 5 | Hand of Straights | Medium | https://leetcode.com/problems/hand-of-straights/ | [ ] |
 | 6 | Merge Triplets to Form Target Triplet | Medium | https://leetcode.com/problems/merge-triplets-to-form-target-triplet/ | [ ] |
 | 7 | Partition Labels | Medium | https://leetcode.com/problems/partition-labels/ | [ ] |

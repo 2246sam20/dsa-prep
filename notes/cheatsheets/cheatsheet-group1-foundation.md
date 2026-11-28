@@ -1,5 +1,5 @@
 # Group 1 — Foundation
-# Patterns: Array · HashMap · Two Pointer · Sliding Window · Intervals · TreeMap · Utilities
+# Patterns: Array · HashMap · Two Pointer · Sliding Window · Intervals · Greedy · TreeMap · Utilities
 # Prerequisite: none — this is the base everything else builds on
 # Daily read: open this when working on any Group 1 pattern (3 min)
 
@@ -342,6 +342,32 @@ int eraseOverlapIntervals(vector<vector<int>>& intervals) {
 ```
 
 ⚠️ Watch out: the heap / max-overlap (rooms) snippet above counts concurrency, NOT removals — chain [1,3],[2,5],[4,7],[6,9],[8,11],[10,13] has max overlap 2 but needs 3 removals. Never move `prevEnd` on an overlap.
+
+---
+
+## ── GREEDY ──────────────────────────────────────────────────────────────────
+# Real world: a loop road trip — run dry after town C and every town you passed is a worse start, so skip past C.
+
+### Variant — reset start on negative run (circular route, find the feasible start)
+# Use when: "pick the start index so the running balance never goes negative over a full loop" (Gas Station)
+# One pass, no wrap-around walk. `run` resets on failure, `total` never does.
+
+```cpp
+// Circular route: find the start from which the running balance never goes negative
+int start = 0, run = 0, total = 0;
+for (int i = 0; i < n; i++) {
+    int d = gain[i] - loss[i];
+    total += d;
+    run += d;
+    if (run < 0) {          // every start in [start..i] fails
+        start = i + 1;
+        run = 0;
+    }
+}
+return total >= 0 ? start : -1;
+```
+
+⚠️ Watch out: `run < 0`, not `<= 0`. Restart at `i+1`, not `i`. Without the `total` check an impossible loop still returns an index.
 
 ---
 

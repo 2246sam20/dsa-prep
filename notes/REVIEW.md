@@ -45,13 +45,16 @@
 | path-with-minimum-effort-solved.md | Path With Minimum Effort | dijkstra / bottleneck-max-edge | 4 | 2026-12-09 | Strong | 2 | No |
 | best-time-to-buy-and-sell-stock-solved.md | Best Time to Buy and Sell Stock | greedy / running-min | 3 | 2026-11-20 | Strong | 1 | No |
 | maximum-profit-in-job-scheduling-solved.md | Maximum Profit in Job Scheduling | dp-2d / take-skip-prev-index-sorted-intervals | 2 | 2026-11-21 | Strong | 2 | No |
-| subset-sum-equals-target-solved.md | Subset Sum Equals Target | dp-2d / subset-sum-take-skip-target | 3 | 2026-11-20 | Strong | 1 | No |
-| longest-common-subsequence-solved.md | Longest Common Subsequence | dp-2d / two-string-match-skip-lcs | 3 | 2026-11-20 | Strong | 1 | No |
-| longest-repeating-character-replacement-solved.md | Longest Repeating Character Replacement | sliding-window / non-shrinking-window-max-freq | 3 | 2026-11-20 | Strong | 1 | No |
+| subset-sum-equals-target-solved.md | Subset Sum Equals Target | dp-2d / subset-sum-take-skip-target | 4 | 2026-12-13 | Strong | 2 | No |
+| longest-common-subsequence-solved.md | Longest Common Subsequence | dp-2d / two-string-match-skip-lcs | 4 | 2026-12-13 | Strong | 2 | No |
+| longest-repeating-character-replacement-solved.md | Longest Repeating Character Replacement | sliding-window / non-shrinking-window-max-freq | 4 | 2026-12-13 | Strong | 2 | No |
 | count-subsets-with-sum-k-solved.md | Count Subsets with Sum K | dp-2d / count-subsets-take-skip-target | 3 | 2026-11-29 | Strong | 1 | No |
 | non-overlapping-intervals-solved.md | Non-Overlapping Intervals | intervals / greedy-sort-by-end | 2 | 2026-11-21 | Strong | 1 | No |
 | employee-free-time-solved.md | Employee Free Time | intervals / merge-then-gap | 2 | 2026-11-21 | — | 0 | No |
 | trapping-rain-water-solved.md | Trapping Rain Water | two-pointer / running-max-smaller-side | 2 | 2026-11-26 | Strong | 1 | No |
-| largest-rectangle-in-histogram-solved.md | Largest Rectangle in Histogram | monotonic-stack / prev-next-smaller-boundaries | 1 | 2026-11-20 | — | 0 | No |
-| meeting-rooms-ii-solved.md | Meeting Rooms II | intervals / min-heap-of-end-times | 1 | 2026-11-20 | — | 0 | No |
+| largest-rectangle-in-histogram-solved.md | Largest Rectangle in Histogram | monotonic-stack / prev-next-smaller-boundaries | 2 | 2026-11-30 | Strong | 1 | No |
+| meeting-rooms-ii-solved.md | Meeting Rooms II | intervals / min-heap-of-end-times | 2 | 2026-11-30 | Strong | 1 | No |
 | merge-k-sorted-lists-solved.md | Merge K Sorted Lists | heap / k-way-merge | 2 | 2026-11-23 | — | 0 | No |
+| paint-house-solved.md | Paint House | dp-1d / last-choice-state | 2 | 2026-11-27 | — | 0 | No |
+| paint-house-ii-solved.md | Paint House II | dp-1d / last-choice-state-prefix-suffix-min | 1 | 2026-11-28 | — | 0 | No |
+| gas-station-solved.md | Gas Station | greedy / reset-start-on-negative-run | 1 | 2026-11-29 | — | 0 | No |

@@ -53,3 +53,6 @@
 | 2026-11-19 | Largest Rectangle in Histogram | Hard | 45 | 55 min (wall-clock) | ⚠️ |
 | 2026-11-19 | Meeting Rooms II | Medium | 30 | 50 min (self-reported focus) | ⚠️ |
 | 2026-11-20 | Merge K Sorted Lists | Hard | 45 | 24 min (wall-clock) | ✅ |
+| 2026-11-24 | Paint House | Medium | 30 | 22 min (wall-clock) | ✅ |
+| 2026-11-27 | Paint House II | Hard | 45 | 138 min (wall-clock) | ⚠️ |
+| 2026-11-28 | Gas Station | Medium | 30 | 40 min (self-reported focus) | ⚠️ |

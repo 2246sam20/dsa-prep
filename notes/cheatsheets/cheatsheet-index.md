@@ -20,6 +20,7 @@ sliding window, fixed k, distinct, freq map  → § SLIDING WINDOW       · maxi
 intervals, merge, overlap, meeting rooms    → § INTERVALS
 min heap, end times, count rooms, peak overlap → § INTERVALS (min-heap of end times) · meeting-rooms-ii-solved.md
 intervals, min removals, non-overlapping, sort by end, greedy keep earliest end → § INTERVALS (greedy sort-by-end variant) · non-overlapping-intervals-solved.md
+greedy, circular route, gas station, reset start, running balance → § GREEDY (reset start on negative run) · gas-station-solved.md
 treemap, ceiling, floor, firstkey           → § TREEMAP
 string, stringbuilder, char, utilities      → § UTILITIES
 
