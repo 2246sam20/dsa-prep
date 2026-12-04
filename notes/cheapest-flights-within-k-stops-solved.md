@@ -5,10 +5,10 @@ Pattern Tag: dijkstra / k-stops-bfs-levels
 Time Spent: 62 min — wall-clock approx · target 30 min · ⚠️ over
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-22
-- Last Rating: Okay
-- Review Count: 4
+- Stage: 3
+- Review Date: 2026-12-09
+- Last Rating: Strong
+- Review Count: 5
 - Graduated: No
 
 ---
@@ -107,6 +107,7 @@ Any correct answer must consider paths of every length up to k+1, so a k-round r
 - `k` stops = `k+1` flights. Off-by-one here gives the wrong answer on the example.
 - Flights are DIRECTED. Return -1 if `dist[dst]` is still INF.
 - Time is O(k·E), not O(V+E) — nodes are re-pushed across levels.
+- Review 2026-12-04: wrote the (city, stops)-state Dijkstra instead (correct; early return on first dst pop is safe there because the heap is price-ordered). Its cost: states = n·(k+2), state-edges = E·(k+1) — scale EDGES by k too, not just vertices → O(k(n+E) log(nk)) time, O(kE) heap.
 
 ## Dry Run
 `n=4, src=0, dst=3, k=1` · flights `0→1(1), 0→2(5), 1→2(1), 2→3(1)`

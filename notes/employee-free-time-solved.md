@@ -5,10 +5,10 @@ Pattern Tag: intervals / merge-then-gap
 Time Spent: 20 min — wall-clock approx · target 45 min · ✅ under
 
 ## SRS Tracking
-- Stage: 2
-- Review Date: 2026-11-21
-- Last Rating: —
-- Review Count: 0
+- Stage: 3
+- Review Date: 2026-12-09
+- Last Rating: Strong
+- Review Count: 1
 - Graduated: No
 
 ---

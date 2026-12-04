@@ -36,21 +36,21 @@
 | valid-triangle-number-solved.md | Valid Triangle Number | two-pointer / fix-largest-count-pairs | 4 | 2026-12-09 | Strong | 3 | No |
 | search-in-rotated-sorted-array-solved.md | Search in Rotated Sorted Array | binary-search / rotated-array | 4 | 2026-11-28 | Strong | 2 | No |
 | network-delay-time-solved.md | Network Delay Time | dijkstra / broadcast-time-max-dist | 4 | 2026-11-28 | Strong | 2 | No |
-| cheapest-flights-within-k-stops-solved.md | Cheapest Flights Within K Stops | dijkstra / k-stops-bfs-levels | 2 | 2026-11-22 | Okay | 4 | No |
+| cheapest-flights-within-k-stops-solved.md | Cheapest Flights Within K Stops | dijkstra / k-stops-bfs-levels | 3 | 2026-12-09 | Strong | 5 | No |
 | maximal-square-solved.md | Maximal Square | dp-2d / largest-square-bottom-right | 4 | 2026-12-09 | Strong | 2 | No |
 | longest-increasing-subsequence-solved.md | Longest Increasing Subsequence | dp-2d / take-skip-prev-index | 4 | 2026-12-09 | Strong | 2 | No |
 | generate-parentheses-solved.md | Generate Parentheses | backtracking / constraint-pruned-build | 3 | 2026-11-24 | Strong | 3 | No |
 | word-break-solved.md | Word Break | dp-1d / partition-dict-existence | 3 | 2026-11-29 | Strong | 3 | No |
 | split-array-largest-sum-solved.md | Split Array Largest Sum | binary-search / search-on-answer-greedy-pack | 4 | 2026-12-09 | Strong | 2 | No |
 | path-with-minimum-effort-solved.md | Path With Minimum Effort | dijkstra / bottleneck-max-edge | 4 | 2026-12-09 | Strong | 2 | No |
-| best-time-to-buy-and-sell-stock-solved.md | Best Time to Buy and Sell Stock | greedy / running-min | 3 | 2026-11-20 | Strong | 1 | No |
-| maximum-profit-in-job-scheduling-solved.md | Maximum Profit in Job Scheduling | dp-2d / take-skip-prev-index-sorted-intervals | 2 | 2026-11-21 | Strong | 2 | No |
+| best-time-to-buy-and-sell-stock-solved.md | Best Time to Buy and Sell Stock | greedy / running-min | 4 | 2026-12-19 | Strong | 2 | No |
+| maximum-profit-in-job-scheduling-solved.md | Maximum Profit in Job Scheduling | dp-2d / take-skip-prev-index-sorted-intervals | 3 | 2026-12-09 | Strong | 3 | No |
 | subset-sum-equals-target-solved.md | Subset Sum Equals Target | dp-2d / subset-sum-take-skip-target | 4 | 2026-12-13 | Strong | 2 | No |
 | longest-common-subsequence-solved.md | Longest Common Subsequence | dp-2d / two-string-match-skip-lcs | 4 | 2026-12-13 | Strong | 2 | No |
 | longest-repeating-character-replacement-solved.md | Longest Repeating Character Replacement | sliding-window / non-shrinking-window-max-freq | 4 | 2026-12-13 | Strong | 2 | No |
 | count-subsets-with-sum-k-solved.md | Count Subsets with Sum K | dp-2d / count-subsets-take-skip-target | 3 | 2026-11-29 | Strong | 1 | No |
-| non-overlapping-intervals-solved.md | Non-Overlapping Intervals | intervals / greedy-sort-by-end | 2 | 2026-11-21 | Strong | 1 | No |
-| employee-free-time-solved.md | Employee Free Time | intervals / merge-then-gap | 2 | 2026-11-21 | — | 0 | No |
+| non-overlapping-intervals-solved.md | Non-Overlapping Intervals | intervals / greedy-sort-by-end | 3 | 2026-12-09 | Strong | 2 | No |
+| employee-free-time-solved.md | Employee Free Time | intervals / merge-then-gap | 3 | 2026-12-09 | Strong | 1 | No |
 | trapping-rain-water-solved.md | Trapping Rain Water | two-pointer / running-max-smaller-side | 2 | 2026-11-26 | Strong | 1 | No |
 | largest-rectangle-in-histogram-solved.md | Largest Rectangle in Histogram | monotonic-stack / prev-next-smaller-boundaries | 2 | 2026-11-30 | Strong | 1 | No |
 | meeting-rooms-ii-solved.md | Meeting Rooms II | intervals / min-heap-of-end-times | 2 | 2026-11-30 | Strong | 1 | No |
